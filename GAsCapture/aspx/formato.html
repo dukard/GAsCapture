@@ -1,0 +1,196 @@
+﻿
+
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>
+
+    </title>
+    <style type="text/css">
+        .highslide img {
+            cursor: url(zoomin.cur), pointer !important;
+        }
+
+        .highslide-viewport-size {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            left: 0;
+            top: 0
+        }
+    </style>
+    <link href="../css/demo.css" rel="stylesheet" type="text/css" />
+    <script src="../js/jquery.min.js"></script>
+    <script type="text/javascript">
+        jQuery.noConflict();
+    </script>
+    <script type='text/javascript'>
+(function ($) { // encapsulate jQuery
+    $(function () {
+        var chart;
+        $(document).ready(function () {
+            chart = new Highcharts.Chart({
+                chart: {
+                    height: 520,
+                    renderTo: 'container',
+                    type: 'line'
+                },
+                title: {
+                    text: 'CHEVROLET UNIVERSIDAD',
+                    style: {
+                            color: '#000000',
+                            fontWeight: 'bold',
+                            fontSize: '24px'
+}
+},
+subtitle: {
+text: 'VENTA',
+style: {
+                            color: '#000000',
+                            fontWeight: 'bold',
+                            fontSize: '24px'
+}
+},
+xAxis: {
+categories: ['ENE','FEB','MAR','ABR','MAY','JUN','JUL','AGO','SEP','OCT','NOV','DIC'],
+labels: {
+style: {
+fontSize: '11px',
+color: '#000000'
+}
+}
+},
+yAxis: {
+allowDecimals:false,
+max: 285,
+min: 0,
+title: {
+text: ''
+},
+labels: {
+style: {
+fontSize: '16px',
+color: '#000000'
+}
+}
+},
+legend: {
+labelFormatter: function () {
+return this.name;
+}
+},
+plotOptions: {
+series: {
+lineWidth: 5
+},
+line: {
+dataLabels: {
+enabled: true,
+borderRadius: 5,
+backgroundColor: 'rgba(220, 220, 220, 1)',
+borderWidth: 1,
+borderColor: '#FFF',
+style: {
+fontWeight: 'bold'
+}
+},
+enableMouseTracking: true
+}
+},
+series: [
+{name: 'FACTURADAS (453) ', data: [
+{ dataLabels: { x: 0, y: -12, color: '#898308' }, y: 275 },
+{ dataLabels: { x: 0, y: -12, color: '#898308' }, y: 158 },
+{ dataLabels: { x: 0, y: -12, color: '#898308' }, y: 20 },
+{ dataLabels: { x: 0, y: -12, color: '#898308' }, y: 0 },
+{ dataLabels: { x: 0, y: -12, color: '#898308' }, y: 0 },
+{ dataLabels: { x: 0, y: -12, color: '#898308' }, y: 0 },
+{ dataLabels: { x: 0, y: -12, color: '#898308' }, y: 0 },
+{ dataLabels: { x: 0, y: -12, color: '#898308' }, y: 0 },
+{ dataLabels: { x: 0, y: -12, color: '#898308' }, y: 0 },
+{ dataLabels: { x: 0, y: -12, color: '#898308' }, y: 0 },
+{ dataLabels: { x: 0, y: -12, color: '#898308' }, y: 0 },
+{ dataLabels: { x: 0, y: -12, color: '#898308' }, y: 0 }],
+marker: { symbol: 'url(../img/bullets/1.png)' }
+},
+{name: 'ENCUESTADAS (170) ', data: [
+{ dataLabels: { x: 0, y: -12, color: '#566b28' }, y: 81 },
+{ dataLabels: { x: 0, y: -12, color: '#566b28' }, y: 89 },
+{ dataLabels: { x: 0, y: -12, color: '#566b28' }, y: 0 },
+{ dataLabels: { x: 0, y: -12, color: '#566b28' }, y: 0 },
+{ dataLabels: { x: 0, y: -12, color: '#566b28' }, y: 0 },
+{ dataLabels: { x: 0, y: -12, color: '#566b28' }, y: 0 },
+{ dataLabels: { x: 0, y: -12, color: '#566b28' }, y: 0 },
+{ dataLabels: { x: 0, y: -12, color: '#566b28' }, y: 0 },
+{ dataLabels: { x: 0, y: -12, color: '#566b28' }, y: 0 },
+{ dataLabels: { x: 0, y: -12, color: '#566b28' }, y: 0 },
+{ dataLabels: { x: 0, y: -12, color: '#566b28' }, y: 0 },
+{ dataLabels: { x: 0, y: -12, color: '#566b28' }, y: 0 }],
+marker: { symbol: 'url(../img/bullets/2.png)' }
+},
+{name: 'ALARMADAS (1) ', data: [
+{ dataLabels: { x: 0, y: -12, color: '#FF4A0D' }, y: 0 },
+{ dataLabels: { x: 0, y: -12, color: '#FF4A0D' }, y: 1 },
+{ dataLabels: { x: 0, y: -12, color: '#FF4A0D' }, y: 0 },
+{ dataLabels: { x: 0, y: -12, color: '#FF4A0D' }, y: 0 },
+{ dataLabels: { x: 0, y: -12, color: '#FF4A0D' }, y: 0 },
+{ dataLabels: { x: 0, y: -12, color: '#FF4A0D' }, y: 0 },
+{ dataLabels: { x: 0, y: -12, color: '#FF4A0D' }, y: 0 },
+{ dataLabels: { x: 0, y: -12, color: '#FF4A0D' }, y: 0 },
+{ dataLabels: { x: 0, y: -12, color: '#FF4A0D' }, y: 0 },
+{ dataLabels: { x: 0, y: -12, color: '#FF4A0D' }, y: 0 },
+{ dataLabels: { x: 0, y: -12, color: '#FF4A0D' }, y: 0 },
+{ dataLabels: { x: 0, y: -12, color: '#FF4A0D' }, y: 0 }],
+marker: { symbol: 'url(../img/bullets/3.png)' }
+}]
+});
+});
+});
+})(jQuery);
+    </script>
+</head>
+<body>
+    <form method="post" action="./encreporte.aspx?marca=CHEVROLET&amp;agencia=UNIVERSIDAD" id="form1">
+        <div class="aspNetHidden">
+            <input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="kuDnqfAN8M43hDIbkDGB+8lbs5TtyeDNCl5rxBwreQbNeYXNT4NGrrlQKsSX5E5ypSIcjZfsdd70iik6325wFBR3iRM/NX/ydbTReOEC4zg=" />
+        </div>
+
+        <div class="aspNetHidden">
+
+            <input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="05882D65" />
+            <input type="hidden" name="__EVENTVALIDATION" id="__EVENTVALIDATION" value="bkrfCJfUMZ7ONwMTW94x4kEa1XfRV2MJUUB0nmhDWYZco640ByQl8kU7w5uOj9Bppp9YpGTQNfG/olt7p+gBLwad6uaFwdFaiyE5YOvw2AWIGJ3wC7t3jUecUbN0t+0JokqKeaXWfgpFh4zY2WXbGw==" />
+        </div>
+        <input type="hidden" name="lmarca" id="lmarca" value="CHEVROLET" />
+        <input type="hidden" name="lagencia" id="lagencia" value="UNIVERSIDAD" />
+
+
+        <div id="pan1" style="overflow:auto;">
+
+            <div id="titulo">
+                <center>
+                    <table>
+                        <tr>
+                            <td width="70"></td>
+                            <td align="center"><span id="texto" style="font-size:Medium;font-weight:bold;"></span></td>
+                            <td></td>
+                        </tr>
+                    </table>
+                </center>
+            </div>
+            <center>
+                <div id="demo-content">
+                    <script type="text/javascript" src="../js/highcharts.js"></script>
+                    <script type="text/javascript" src="../js/exporting.js"></script>
+                    <div id="container" style="min-width: 400px; height:400px; margin: 0 auto" data-highcharts-chart="0"><div class="highcharts-container dark-container" id="highcharts-0" style="position: relative; overflow: hidden; width: 1055px; height: 400px; text-align: left; line-height: normal; z-index: 0; font-family: &#39;Lucida Grande&#39;, &#39;Lucida Sans Unicode&#39;, Verdana, Arial, Helvetica, sans-serif; font-size: 12px;"><svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="1055" height="400"><defs><clippath id="highcharts-1"><rect rx="0" ry="0" fill="none" x="0" y="0" width="9999" height="400" stroke-width="0.000001"></rect></clippath><lineargradient x1="0" y1="0" x2="250" y2="500" gradientUnits="userSpaceOnUse" id="highcharts-2"><stop offset="0" stop-color="rgb(48, 96, 48)" stop-opacity="1"></stop><stop offset="1" stop-color="rgb(0, 0, 0)" stop-opacity="1"></stop></lineargradient><clippath id="highcharts-3"><rect fill="none" x="0.5" y="0.5" width="984" height="275"></rect></clippath><lineargradient x1="0" y1="0" x2="0" y2="20" gradientUnits="userSpaceOnUse" id="highcharts-6"><stop offset="0.4" stop-color="#606060" stop-opacity="1"></stop><stop offset="0.6" stop-color="#333333" stop-opacity="1"></stop></lineargradient></defs><rect rx="5" ry="5" fill="url(#highcharts-2)" x="1" y="1" width="1053" height="398" stroke-width="2" stroke="#000000"></rect><rect rx="0" ry="0" fill="rgb(255,255,255)" x="60" y="55" width="985" height="276" stroke-width="0.000001" fill-opacity="0.1"></rect><g class="highcharts-grid" zIndex="1"><path fill="none" d="M 223.5 55 L 223.5 331" stroke="#333333" stroke-width="1" zIndex="1"></path><path fill="none" d="M 305.5 55 L 305.5 331" stroke="#333333" stroke-width="1" zIndex="1"></path><path fill="none" d="M 387.5 55 L 387.5 331" stroke="#333333" stroke-width="1" zIndex="1"></path><path fill="none" d="M 469.5 55 L 469.5 331" stroke="#333333" stroke-width="1" zIndex="1"></path><path fill="none" d="M 552.5 55 L 552.5 331" stroke="#333333" stroke-width="1" zIndex="1"></path><path fill="none" d="M 634.5 55 L 634.5 331" stroke="#333333" stroke-width="1" zIndex="1"></path><path fill="none" d="M 716.5 55 L 716.5 331" stroke="#333333" stroke-width="1" zIndex="1"></path><path fill="none" d="M 798.5 55 L 798.5 331" stroke="#333333" stroke-width="1" zIndex="1"></path><path fill="none" d="M 880.5 55 L 880.5 331" stroke="#333333" stroke-width="1" zIndex="1"></path><path fill="none" d="M 962.5 55 L 962.5 331" stroke="#333333" stroke-width="1" zIndex="1"></path><path fill="none" d="M 1044.5 55 L 1044.5 331" stroke="#333333" stroke-width="1" zIndex="1"></path><path fill="none" d="M 141.5 55 L 141.5 331" stroke="#333333" stroke-width="1" zIndex="1"></path></g><g class="highcharts-grid" zIndex="1"><path fill="none" d="M 60 285.5 L 1045 285.5" stroke="#333333" stroke-width="1" zIndex="1"></path><path fill="none" d="M 60 239.5 L 1045 239.5" stroke="#333333" stroke-width="1" zIndex="1"></path><path fill="none" d="M 60 193.5 L 1045 193.5" stroke="#333333" stroke-width="1" zIndex="1"></path><path fill="none" d="M 60 147.5 L 1045 147.5" stroke="#333333" stroke-width="1" zIndex="1"></path><path fill="none" d="M 60 101.5 L 1045 101.5" stroke="#333333" stroke-width="1" zIndex="1"></path><path fill="none" d="M 60 55.5 L 1045 55.5" stroke="#333333" stroke-width="1" zIndex="1"></path><path fill="none" d="M 60 331.5 L 1045 331.5" stroke="#333333" stroke-width="1" zIndex="1"></path></g><rect rx="0" ry="0" fill="none" x="60.5" y="55.5" width="984" height="275" stroke-width="1" stroke="#CCCCCC" zIndex="1"></rect><g class="highcharts-axis" zIndex="2"><path fill="none" d="M 223.5 331 L 223.5 336" stroke="#A0A0A0" stroke-width="1"></path><path fill="none" d="M 305.5 331 L 305.5 336" stroke="#A0A0A0" stroke-width="1"></path><path fill="none" d="M 387.5 331 L 387.5 336" stroke="#A0A0A0" stroke-width="1"></path><path fill="none" d="M 469.5 331 L 469.5 336" stroke="#A0A0A0" stroke-width="1"></path><path fill="none" d="M 552.5 331 L 552.5 336" stroke="#A0A0A0" stroke-width="1"></path><path fill="none" d="M 634.5 331 L 634.5 336" stroke="#A0A0A0" stroke-width="1"></path><path fill="none" d="M 716.5 331 L 716.5 336" stroke="#A0A0A0" stroke-width="1"></path><path fill="none" d="M 798.5 331 L 798.5 336" stroke="#A0A0A0" stroke-width="1"></path><path fill="none" d="M 880.5 331 L 880.5 336" stroke="#A0A0A0" stroke-width="1"></path><path fill="none" d="M 962.5 331 L 962.5 336" stroke="#A0A0A0" stroke-width="1"></path><path fill="none" d="M 1044.5 331 L 1044.5 336" stroke="#A0A0A0" stroke-width="1"></path><path fill="none" d="M 141.5 331 L 141.5 336" stroke="#A0A0A0" stroke-width="1"></path><path fill="none" d="M 60 331.5 L 1045 331.5" stroke="#A0A0A0" stroke-width="1" zIndex="7" visibility="visible"></path></g><g class="highcharts-axis" zIndex="2"><path fill="none" d="M 60 285.5 L 55 285.5" stroke="#A0A0A0" stroke-width="1"></path><path fill="none" d="M 60 239.5 L 55 239.5" stroke="#A0A0A0" stroke-width="1"></path><path fill="none" d="M 60 193.5 L 55 193.5" stroke="#A0A0A0" stroke-width="1"></path><path fill="none" d="M 60 147.5 L 55 147.5" stroke="#A0A0A0" stroke-width="1"></path><path fill="none" d="M 60 101.5 L 55 101.5" stroke="#A0A0A0" stroke-width="1"></path><path fill="none" d="M 60 55.5 L 55 55.5" stroke="#A0A0A0" stroke-width="1"></path><path fill="none" d="M 60 331.5 L 55 331.5" stroke="#A0A0A0" stroke-width="1"></path><text x="28" y="193" style="font-family:Trebuchet MS, Verdana, sans-serif;font-size:12px;color:#CCC;font-weight:bold;fill:#CCC;" zIndex="7" transform="rotate(270 28 193)" text-anchor="middle" visibility="visible"><tspan x="28">Temperature (°C)</tspan></text></g><g class="highcharts-series-group" zIndex="3"><g class="highcharts-series" visibility="visible" zIndex="0.1" transform="translate(60,55)" clip-path="url(#highcharts-3)"><path fill="none" d="M 41.041666666666664 211.6 L 123.125 212.5 L 205.20833333333331 188.6 L 287.2916666666667 142.6 L 369.375 106.7 L 451.4583333333333 78.2 L 533.5416666666666 44.2 L 615.6249999999999 32.2 L 697.7083333333333 61.6 L 779.7916666666666 107.6 L 861.8749999999999 148.1 L 943.9583333333333 187.7" stroke="black" stroke-width="5" zIndex="1" isShadow="true" stroke-opacity="0.049999999999999996" transform="translate(1, 1)"></path><path fill="none" d="M 41.041666666666664 211.6 L 123.125 212.5 L 205.20833333333331 188.6 L 287.2916666666667 142.6 L 369.375 106.7 L 451.4583333333333 78.2 L 533.5416666666666 44.2 L 615.6249999999999 32.2 L 697.7083333333333 61.6 L 779.7916666666666 107.6 L 861.8749999999999 148.1 L 943.9583333333333 187.7" stroke="black" stroke-width="3" zIndex="1" isShadow="true" stroke-opacity="0.09999999999999999" transform="translate(1, 1)"></path><path fill="none" d="M 41.041666666666664 211.6 L 123.125 212.5 L 205.20833333333331 188.6 L 287.2916666666667 142.6 L 369.375 106.7 L 451.4583333333333 78.2 L 533.5416666666666 44.2 L 615.6249999999999 32.2 L 697.7083333333333 61.6 L 779.7916666666666 107.6 L 861.8749999999999 148.1 L 943.9583333333333 187.7" stroke="black" stroke-width="1" zIndex="1" isShadow="true" stroke-opacity="0.15" transform="translate(1, 1)"></path><path fill="none" d="M 41.041666666666664 211.6 L 123.125 212.5 L 205.20833333333331 188.6 L 287.2916666666667 142.6 L 369.375 106.7 L 451.4583333333333 78.2 L 533.5416666666666 44.2 L 615.6249999999999 32.2 L 697.7083333333333 61.6 L 779.7916666666666 107.6 L 861.8749999999999 148.1 L 943.9583333333333 187.7" stroke="#DDDF0D" stroke-width="2" zIndex="1"></path></g><g class="highcharts-markers" visibility="visible" zIndex="0.1" transform="translate(60,55)" clip-path="none"><path fill="#DDDF0D" d="M 943.9583333333333 183.7 C 949.2863333333332 183.7 949.2863333333332 191.7 943.9583333333333 191.7 C 938.6303333333333 191.7 938.6303333333333 183.7 943.9583333333333 183.7 Z" stroke="#333" stroke-width="0.000001"></path><path fill="#DDDF0D" d="M 861.8749999999999 144.1 C 867.2029999999999 144.1 867.2029999999999 152.1 861.8749999999999 152.1 C 856.5469999999999 152.1 856.5469999999999 144.1 861.8749999999999 144.1 Z" stroke="#333" stroke-width="0.000001"></path><path fill="#DDDF0D" d="M 779.7916666666666 103.6 C 785.1196666666666 103.6 785.1196666666666 111.6 779.7916666666666 111.6 C 774.4636666666667 111.6 774.4636666666667 103.6 779.7916666666666 103.6 Z" stroke="#333" stroke-width="0.000001"></path><path fill="#DDDF0D" d="M 697.7083333333333 57.6 C 703.0363333333332 57.6 703.0363333333332 65.6 697.7083333333333 65.6 C 692.3803333333333 65.6 692.3803333333333 57.6 697.7083333333333 57.6 Z" stroke="#333" stroke-width="0.000001"></path><path fill="#DDDF0D" d="M 615.6249999999999 28.200000000000003 C 620.9529999999999 28.200000000000003 620.9529999999999 36.2 615.6249999999999 36.2 C 610.2969999999999 36.2 610.2969999999999 28.200000000000003 615.6249999999999 28.200000000000003 Z" stroke="#333" stroke-width="0.000001"></path><path fill="#DDDF0D" d="M 533.5416666666666 40.2 C 538.8696666666666 40.2 538.8696666666666 48.2 533.5416666666666 48.2 C 528.2136666666667 48.2 528.2136666666667 40.2 533.5416666666666 40.2 Z" stroke="#333" stroke-width="0.000001"></path><path fill="#DDDF0D" d="M 451.4583333333333 74.2 C 456.7863333333333 74.2 456.7863333333333 82.2 451.4583333333333 82.2 C 446.13033333333334 82.2 446.13033333333334 74.2 451.4583333333333 74.2 Z" stroke="#333" stroke-width="0.000001"></path><path fill="#DDDF0D" d="M 369.375 102.7 C 374.703 102.7 374.703 110.7 369.375 110.7 C 364.047 110.7 364.047 102.7 369.375 102.7 Z" stroke="#333" stroke-width="0.000001"></path><path fill="#DDDF0D" d="M 287.2916666666667 138.6 C 292.61966666666666 138.6 292.61966666666666 146.6 287.2916666666667 146.6 C 281.9636666666667 146.6 281.9636666666667 138.6 287.2916666666667 138.6 Z" stroke="#333" stroke-width="0.000001"></path><path fill="#DDDF0D" d="M 205.20833333333331 184.6 C 210.53633333333332 184.6 210.53633333333332 192.6 205.20833333333331 192.6 C 199.8803333333333 192.6 199.8803333333333 184.6 205.20833333333331 184.6 Z" stroke="#333" stroke-width="0.000001"></path><path fill="#DDDF0D" d="M 123.125 208.5 C 128.453 208.5 128.453 216.5 123.125 216.5 C 117.797 216.5 117.797 208.5 123.125 208.5 Z" stroke="#333" stroke-width="0.000001"></path><path fill="#DDDF0D" d="M 41.041666666666664 207.6 C 46.36966666666667 207.6 46.36966666666667 215.6 41.041666666666664 215.6 C 35.71366666666666 215.6 35.71366666666666 207.6 41.041666666666664 207.6 Z" stroke="#333" stroke-width="0.000001"></path></g><g class="highcharts-series" visibility="visible" zIndex="0.1" transform="translate(60,55)" clip-path="url(#highcharts-3)"><path fill="none" d="M 41.041666666666664 240.1 L 123.125 237.4 L 205.20833333333331 223.6 L 287.2916666666667 197.8 L 369.375 166.5 L 451.4583333333333 136.2 L 533.5416666666666 119.6 L 615.6249999999999 123.3 L 697.7083333333333 145.4 L 779.7916666666666 181.2 L 861.8749999999999 215.3 L 943.9583333333333 231.8" stroke="black" stroke-width="5" zIndex="1" isShadow="true" stroke-opacity="0.049999999999999996" transform="translate(1, 1)"></path><path fill="none" d="M 41.041666666666664 240.1 L 123.125 237.4 L 205.20833333333331 223.6 L 287.2916666666667 197.8 L 369.375 166.5 L 451.4583333333333 136.2 L 533.5416666666666 119.6 L 615.6249999999999 123.3 L 697.7083333333333 145.4 L 779.7916666666666 181.2 L 861.8749999999999 215.3 L 943.9583333333333 231.8" stroke="black" stroke-width="3" zIndex="1" isShadow="true" stroke-opacity="0.09999999999999999" transform="translate(1, 1)"></path><path fill="none" d="M 41.041666666666664 240.1 L 123.125 237.4 L 205.20833333333331 223.6 L 287.2916666666667 197.8 L 369.375 166.5 L 451.4583333333333 136.2 L 533.5416666666666 119.6 L 615.6249999999999 123.3 L 697.7083333333333 145.4 L 779.7916666666666 181.2 L 861.8749999999999 215.3 L 943.9583333333333 231.8" stroke="black" stroke-width="1" zIndex="1" isShadow="true" stroke-opacity="0.15" transform="translate(1, 1)"></path><path fill="none" d="M 41.041666666666664 240.1 L 123.125 237.4 L 205.20833333333331 223.6 L 287.2916666666667 197.8 L 369.375 166.5 L 451.4583333333333 136.2 L 533.5416666666666 119.6 L 615.6249999999999 123.3 L 697.7083333333333 145.4 L 779.7916666666666 181.2 L 861.8749999999999 215.3 L 943.9583333333333 231.8" stroke="#55BF3B" stroke-width="2" zIndex="1"></path></g><g class="highcharts-markers" visibility="visible" zIndex="0.1" transform="translate(60,55)" clip-path="none"><path fill="#55BF3B" d="M 943.9583333333333 227.8 L 947.9583333333333 231.8 943.9583333333333 235.8 939.9583333333333 231.8 Z" stroke="#333" stroke-width="0.000001"></path><path fill="#55BF3B" d="M 861.8749999999999 211.3 L 865.8749999999999 215.3 861.8749999999999 219.3 857.8749999999999 215.3 Z" stroke="#333" stroke-width="0.000001"></path><path fill="#55BF3B" d="M 779.7916666666666 177.2 L 783.7916666666666 181.2 779.7916666666666 185.2 775.7916666666666 181.2 Z" stroke="#333" stroke-width="0.000001"></path><path fill="#55BF3B" d="M 697.7083333333333 141.4 L 701.7083333333333 145.4 697.7083333333333 149.4 693.7083333333333 145.4 Z" stroke="#333" stroke-width="0.000001"></path><path fill="#55BF3B" d="M 615.6249999999999 119.3 L 619.6249999999999 123.3 615.6249999999999 127.3 611.6249999999999 123.3 Z" stroke="#333" stroke-width="0.000001"></path><path fill="#55BF3B" d="M 533.5416666666666 115.6 L 537.5416666666666 119.6 533.5416666666666 123.6 529.5416666666666 119.6 Z" stroke="#333" stroke-width="0.000001"></path><path fill="#55BF3B" d="M 451.4583333333333 132.2 L 455.4583333333333 136.2 451.4583333333333 140.2 447.4583333333333 136.2 Z" stroke="#333" stroke-width="0.000001"></path><path fill="#55BF3B" d="M 369.375 162.5 L 373.375 166.5 369.375 170.5 365.375 166.5 Z" stroke="#333" stroke-width="0.000001"></path><path fill="#55BF3B" d="M 287.2916666666667 193.8 L 291.2916666666667 197.8 287.2916666666667 201.8 283.2916666666667 197.8 Z" stroke="#333" stroke-width="0.000001"></path><path fill="#55BF3B" d="M 205.20833333333331 219.6 L 209.20833333333331 223.6 205.20833333333331 227.6 201.20833333333331 223.6 Z" stroke="#333" stroke-width="0.000001"></path><path fill="#55BF3B" d="M 123.125 233.4 L 127.125 237.4 123.125 241.4 119.125 237.4 Z" stroke="#333" stroke-width="0.000001"></path><path fill="#55BF3B" d="M 41.041666666666664 236.1 L 45.041666666666664 240.1 41.041666666666664 244.1 37.041666666666664 240.1 Z" stroke="#333" stroke-width="0.000001"></path></g></g><text x="528" y="25" style="font-family:&quot;Lucida Grande&quot;, &quot;Lucida Sans Unicode&quot;, Verdana, Arial, Helvetica, sans-serif;font-size:16px;color:#C0C0C0;font:bold 16px &quot;Trebuchet MS&quot;, Verdana, sans-serif;fill:#C0C0C0;" text-anchor="middle" class="highcharts-title" zIndex="4"><tspan x="528">Monthly Average Temperature</tspan></text><text x="528" y="40" style="font-family:&quot;Lucida Grande&quot;, &quot;Lucida Sans Unicode&quot;, Verdana, Arial, Helvetica, sans-serif;font-size:12px;color:#666666;font:bold 12px &quot;Trebuchet MS&quot;, Verdana, sans-serif;fill:#666666;" text-anchor="middle" class="highcharts-subtitle" zIndex="4"><tspan x="528">Source: WorldClimate.com</tspan></text><g class="highcharts-data-labels" visibility="visible" zIndex="6" transform="translate(60,55)"><g zIndex="1" style="" transform="translate(35,191)" visibility="inherit"><text x="3" y="15" style="font-family:&quot;Lucida Grande&quot;, &quot;Lucida Sans Unicode&quot;, Verdana, Arial, Helvetica, sans-serif;font-size:11px;color:#CCC;line-height:14px;fill:#CCC;" zIndex="1"><tspan x="3">7</tspan></text></g><g zIndex="1" style="" transform="translate(112,192)" visibility="inherit"><text x="3" y="15" style="font-family:&quot;Lucida Grande&quot;, &quot;Lucida Sans Unicode&quot;, Verdana, Arial, Helvetica, sans-serif;font-size:11px;color:#CCC;line-height:14px;fill:#CCC;" zIndex="1"><tspan x="3">6.9</tspan></text></g><g zIndex="1" style="" transform="translate(194,168)" visibility="inherit"><text x="3" y="15" style="font-family:&quot;Lucida Grande&quot;, &quot;Lucida Sans Unicode&quot;, Verdana, Arial, Helvetica, sans-serif;font-size:11px;color:#CCC;line-height:14px;fill:#CCC;" zIndex="1"><tspan x="3">9.5</tspan></text></g><g zIndex="1" style="" transform="translate(272,122)" visibility="inherit"><text x="3" y="15" style="font-family:&quot;Lucida Grande&quot;, &quot;Lucida Sans Unicode&quot;, Verdana, Arial, Helvetica, sans-serif;font-size:11px;color:#CCC;line-height:14px;fill:#CCC;" zIndex="1"><tspan x="3">14.5</tspan></text></g><g zIndex="1" style="" transform="translate(354,86)" visibility="inherit"><text x="3" y="15" style="font-family:&quot;Lucida Grande&quot;, &quot;Lucida Sans Unicode&quot;, Verdana, Arial, Helvetica, sans-serif;font-size:11px;color:#CCC;line-height:14px;fill:#CCC;" zIndex="1"><tspan x="3">18.4</tspan></text></g><g zIndex="1" style="" transform="translate(436,57)" visibility="inherit"><text x="3" y="15" style="font-family:&quot;Lucida Grande&quot;, &quot;Lucida Sans Unicode&quot;, Verdana, Arial, Helvetica, sans-serif;font-size:11px;color:#CCC;line-height:14px;fill:#CCC;" zIndex="1"><tspan x="3">21.5</tspan></text></g><g zIndex="1" style="" transform="translate(519,23)" visibility="inherit"><text x="3" y="15" style="font-family:&quot;Lucida Grande&quot;, &quot;Lucida Sans Unicode&quot;, Verdana, Arial, Helvetica, sans-serif;font-size:11px;color:#CCC;line-height:14px;fill:#CCC;" zIndex="1"><tspan x="3">25.2</tspan></text></g><g zIndex="1" style="" transform="translate(601,11)" visibility="inherit"><text x="3" y="15" style="font-family:&quot;Lucida Grande&quot;, &quot;Lucida Sans Unicode&quot;, Verdana, Arial, Helvetica, sans-serif;font-size:11px;color:#CCC;line-height:14px;fill:#CCC;" zIndex="1"><tspan x="3">26.5</tspan></text></g><g zIndex="1" style="" transform="translate(683,41)" visibility="inherit"><text x="3" y="15" style="font-family:&quot;Lucida Grande&quot;, &quot;Lucida Sans Unicode&quot;, Verdana, Arial, Helvetica, sans-serif;font-size:11px;color:#CCC;line-height:14px;fill:#CCC;" zIndex="1"><tspan x="3">23.3</tspan></text></g><g zIndex="1" style="" transform="translate(765,87)" visibility="inherit"><text x="3" y="15" style="font-family:&quot;Lucida Grande&quot;, &quot;Lucida Sans Unicode&quot;, Verdana, Arial, Helvetica, sans-serif;font-size:11px;color:#CCC;line-height:14px;fill:#CCC;" zIndex="1"><tspan x="3">18.3</tspan></text></g><g zIndex="1" style="" transform="translate(847,127)" visibility="inherit"><text x="3" y="15" style="font-family:&quot;Lucida Grande&quot;, &quot;Lucida Sans Unicode&quot;, Verdana, Arial, Helvetica, sans-serif;font-size:11px;color:#CCC;line-height:14px;fill:#CCC;" zIndex="1"><tspan x="3">13.9</tspan></text></g><g zIndex="1" style="" transform="translate(932,167)" visibility="inherit"><text x="3" y="15" style="font-family:&quot;Lucida Grande&quot;, &quot;Lucida Sans Unicode&quot;, Verdana, Arial, Helvetica, sans-serif;font-size:11px;color:#CCC;line-height:14px;fill:#CCC;" zIndex="1"><tspan x="3">9.6</tspan></text></g></g><g class="highcharts-data-labels" visibility="visible" zIndex="6" transform="translate(60,55)"><g zIndex="1" style="" transform="translate(30,219)" visibility="inherit"><text x="3" y="15" style="font-family:&quot;Lucida Grande&quot;, &quot;Lucida Sans Unicode&quot;, Verdana, Arial, Helvetica, sans-serif;font-size:11px;color:#CCC;line-height:14px;fill:#CCC;" zIndex="1"><tspan x="3">3.9</tspan></text></g><g zIndex="1" style="" transform="translate(112,216)" visibility="inherit"><text x="3" y="15" style="font-family:&quot;Lucida Grande&quot;, &quot;Lucida Sans Unicode&quot;, Verdana, Arial, Helvetica, sans-serif;font-size:11px;color:#CCC;line-height:14px;fill:#CCC;" zIndex="1"><tspan x="3">4.2</tspan></text></g><g zIndex="1" style="" transform="translate(194,203)" visibility="inherit"><text x="3" y="15" style="font-family:&quot;Lucida Grande&quot;, &quot;Lucida Sans Unicode&quot;, Verdana, Arial, Helvetica, sans-serif;font-size:11px;color:#CCC;line-height:14px;fill:#CCC;" zIndex="1"><tspan x="3">5.7</tspan></text></g><g zIndex="1" style="" transform="translate(276,177)" visibility="inherit"><text x="3" y="15" style="font-family:&quot;Lucida Grande&quot;, &quot;Lucida Sans Unicode&quot;, Verdana, Arial, Helvetica, sans-serif;font-size:11px;color:#CCC;line-height:14px;fill:#CCC;" zIndex="1"><tspan x="3">8.5</tspan></text></g><g zIndex="1" style="" transform="translate(354,146)" visibility="inherit"><text x="3" y="15" style="font-family:&quot;Lucida Grande&quot;, &quot;Lucida Sans Unicode&quot;, Verdana, Arial, Helvetica, sans-serif;font-size:11px;color:#CCC;line-height:14px;fill:#CCC;" zIndex="1"><tspan x="3">11.9</tspan></text></g><g zIndex="1" style="" transform="translate(436,115)" visibility="inherit"><text x="3" y="15" style="font-family:&quot;Lucida Grande&quot;, &quot;Lucida Sans Unicode&quot;, Verdana, Arial, Helvetica, sans-serif;font-size:11px;color:#CCC;line-height:14px;fill:#CCC;" zIndex="1"><tspan x="3">15.2</tspan></text></g><g zIndex="1" style="" transform="translate(524,99)" visibility="inherit"><text x="3" y="15" style="font-family:&quot;Lucida Grande&quot;, &quot;Lucida Sans Unicode&quot;, Verdana, Arial, Helvetica, sans-serif;font-size:11px;color:#CCC;line-height:14px;fill:#CCC;" zIndex="1"><tspan x="3">17</tspan></text></g><g zIndex="1" style="" transform="translate(601,102)" visibility="inherit"><text x="3" y="15" style="font-family:&quot;Lucida Grande&quot;, &quot;Lucida Sans Unicode&quot;, Verdana, Arial, Helvetica, sans-serif;font-size:11px;color:#CCC;line-height:14px;fill:#CCC;" zIndex="1"><tspan x="3">16.6</tspan></text></g><g zIndex="1" style="" transform="translate(683,124)" visibility="inherit"><text x="3" y="15" style="font-family:&quot;Lucida Grande&quot;, &quot;Lucida Sans Unicode&quot;, Verdana, Arial, Helvetica, sans-serif;font-size:11px;color:#CCC;line-height:14px;fill:#CCC;" zIndex="1"><tspan x="3">14.2</tspan></text></g><g zIndex="1" style="" transform="translate(765,160)" visibility="inherit"><text x="3" y="15" style="font-family:&quot;Lucida Grande&quot;, &quot;Lucida Sans Unicode&quot;, Verdana, Arial, Helvetica, sans-serif;font-size:11px;color:#CCC;line-height:14px;fill:#CCC;" zIndex="1"><tspan x="3">10.3</tspan></text></g><g zIndex="1" style="" transform="translate(850,194)" visibility="inherit"><text x="3" y="15" style="font-family:&quot;Lucida Grande&quot;, &quot;Lucida Sans Unicode&quot;, Verdana, Arial, Helvetica, sans-serif;font-size:11px;color:#CCC;line-height:14px;fill:#CCC;" zIndex="1"><tspan x="3">6.6</tspan></text></g><g zIndex="1" style="" transform="translate(932,211)" visibility="inherit"><text x="3" y="15" style="font-family:&quot;Lucida Grande&quot;, &quot;Lucida Sans Unicode&quot;, Verdana, Arial, Helvetica, sans-serif;font-size:11px;color:#CCC;line-height:14px;fill:#CCC;" zIndex="1"><tspan x="3">4.8</tspan></text></g></g><g class="highcharts-legend" zIndex="7" transform="translate(458,356)"><rect rx="5" ry="5" fill="none" x="0.5" y="0.5" width="139" height="28" stroke-width="1" stroke="#909090" visibility="visible"></rect><g zIndex="1" clip-path="url(#highcharts-1)"><g><g class="highcharts-legend-item" zIndex="1" transform="translate(8,3)"><path fill="none" d="M 0 11 L 16 11" stroke-width="2" stroke="#DDDF0D"></path><path fill="#DDDF0D" d="M 8 7 C 13.328 7 13.328 15 8 15 C 2.6719999999999997 15 2.6719999999999997 7 8 7 Z" stroke="#333" stroke-width="0.000001"></path><text x="21" y="15" style="font-family:&quot;Lucida Grande&quot;, &quot;Lucida Sans Unicode&quot;, Verdana, Arial, Helvetica, sans-serif;font-size:12px;cursor:pointer;color:#A0A0A0;font:9pt Trebuchet MS, Verdana, sans-serif;fill:#A0A0A0;" text-anchor="start" zIndex="2"><tspan x="21">Tokyo</tspan></text></g><g class="highcharts-legend-item" zIndex="1" transform="translate(70,3)"><path fill="none" d="M 0 11 L 16 11" stroke-width="2" stroke="#55BF3B"></path><path fill="#55BF3B" d="M 8 7 L 12 11 8 15 4 11 Z" stroke="#333" stroke-width="0.000001"></path><text x="21" y="15" style="font-family:&quot;Lucida Grande&quot;, &quot;Lucida Sans Unicode&quot;, Verdana, Arial, Helvetica, sans-serif;font-size:12px;cursor:pointer;color:#A0A0A0;font:9pt Trebuchet MS, Verdana, sans-serif;fill:#A0A0A0;" text-anchor="start" zIndex="2"><tspan x="21">London</tspan></text></g></g></g></g><g class="highcharts-axis-labels" zIndex="7"><text x="101.04166666666666" y="345" style="font-family:&quot;Lucida Grande&quot;, &quot;Lucida Sans Unicode&quot;, Verdana, Arial, Helvetica, sans-serif;font-size:11px;width:62px;color:#A0A0A0;line-height:14px;fill:#A0A0A0;" text-anchor="middle"><tspan x="101.04166666666666">Jan</tspan></text><text x="183.125" y="345" style="font-family:&quot;Lucida Grande&quot;, &quot;Lucida Sans Unicode&quot;, Verdana, Arial, Helvetica, sans-serif;font-size:11px;width:62px;color:#A0A0A0;line-height:14px;fill:#A0A0A0;" text-anchor="middle"><tspan x="183.125">Feb</tspan></text><text x="265.2083333333333" y="345" style="font-family:&quot;Lucida Grande&quot;, &quot;Lucida Sans Unicode&quot;, Verdana, Arial, Helvetica, sans-serif;font-size:11px;width:62px;color:#A0A0A0;line-height:14px;fill:#A0A0A0;" text-anchor="middle"><tspan x="265.2083333333333">Mar</tspan></text><text x="347.29166666666663" y="345" style="font-family:&quot;Lucida Grande&quot;, &quot;Lucida Sans Unicode&quot;, Verdana, Arial, Helvetica, sans-serif;font-size:11px;width:62px;color:#A0A0A0;line-height:14px;fill:#A0A0A0;" text-anchor="middle"><tspan x="347.29166666666663">Apr</tspan></text><text x="429.375" y="345" style="font-family:&quot;Lucida Grande&quot;, &quot;Lucida Sans Unicode&quot;, Verdana, Arial, Helvetica, sans-serif;font-size:11px;width:62px;color:#A0A0A0;line-height:14px;fill:#A0A0A0;" text-anchor="middle"><tspan x="429.375">May</tspan></text><text x="511.4583333333333" y="345" style="font-family:&quot;Lucida Grande&quot;, &quot;Lucida Sans Unicode&quot;, Verdana, Arial, Helvetica, sans-serif;font-size:11px;width:62px;color:#A0A0A0;line-height:14px;fill:#A0A0A0;" text-anchor="middle"><tspan x="511.4583333333333">Jun</tspan></text><text x="593.5416666666666" y="345" style="font-family:&quot;Lucida Grande&quot;, &quot;Lucida Sans Unicode&quot;, Verdana, Arial, Helvetica, sans-serif;font-size:11px;width:62px;color:#A0A0A0;line-height:14px;fill:#A0A0A0;" text-anchor="middle"><tspan x="593.5416666666666">Jul</tspan></text><text x="675.625" y="345" style="font-family:&quot;Lucida Grande&quot;, &quot;Lucida Sans Unicode&quot;, Verdana, Arial, Helvetica, sans-serif;font-size:11px;width:62px;color:#A0A0A0;line-height:14px;fill:#A0A0A0;" text-anchor="middle"><tspan x="675.625">Aug</tspan></text><text x="757.7083333333333" y="345" style="font-family:&quot;Lucida Grande&quot;, &quot;Lucida Sans Unicode&quot;, Verdana, Arial, Helvetica, sans-serif;font-size:11px;width:62px;color:#A0A0A0;line-height:14px;fill:#A0A0A0;" text-anchor="middle"><tspan x="757.7083333333333">Sep</tspan></text><text x="839.7916666666666" y="345" style="font-family:&quot;Lucida Grande&quot;, &quot;Lucida Sans Unicode&quot;, Verdana, Arial, Helvetica, sans-serif;font-size:11px;width:62px;color:#A0A0A0;line-height:14px;fill:#A0A0A0;" text-anchor="middle"><tspan x="839.7916666666666">Oct</tspan></text><text x="921.875" y="345" style="font-family:&quot;Lucida Grande&quot;, &quot;Lucida Sans Unicode&quot;, Verdana, Arial, Helvetica, sans-serif;font-size:11px;width:62px;color:#A0A0A0;line-height:14px;fill:#A0A0A0;" text-anchor="middle"><tspan x="921.875">Nov</tspan></text><text x="1003.9583333333334" y="345" style="font-family:&quot;Lucida Grande&quot;, &quot;Lucida Sans Unicode&quot;, Verdana, Arial, Helvetica, sans-serif;font-size:11px;width:62px;color:#A0A0A0;line-height:14px;fill:#A0A0A0;" text-anchor="middle"><tspan x="1003.9583333333334">Dec</tspan></text></g><g class="highcharts-axis-labels" zIndex="7"><text x="52" y="336.1" style="font-family:&quot;Lucida Grande&quot;, &quot;Lucida Sans Unicode&quot;, Verdana, Arial, Helvetica, sans-serif;font-size:11px;width:473px;color:#A0A0A0;line-height:14px;fill:#A0A0A0;" text-anchor="end"><tspan x="52">0</tspan></text><text x="52" y="290.1" style="font-family:&quot;Lucida Grande&quot;, &quot;Lucida Sans Unicode&quot;, Verdana, Arial, Helvetica, sans-serif;font-size:11px;width:473px;color:#A0A0A0;line-height:14px;fill:#A0A0A0;" text-anchor="end"><tspan x="52">5</tspan></text><text x="52" y="244.1" style="font-family:&quot;Lucida Grande&quot;, &quot;Lucida Sans Unicode&quot;, Verdana, Arial, Helvetica, sans-serif;font-size:11px;width:473px;color:#A0A0A0;line-height:14px;fill:#A0A0A0;" text-anchor="end"><tspan x="52">10</tspan></text><text x="52" y="198.1" style="font-family:&quot;Lucida Grande&quot;, &quot;Lucida Sans Unicode&quot;, Verdana, Arial, Helvetica, sans-serif;font-size:11px;width:473px;color:#A0A0A0;line-height:14px;fill:#A0A0A0;" text-anchor="end"><tspan x="52">15</tspan></text><text x="52" y="152.1" style="font-family:&quot;Lucida Grande&quot;, &quot;Lucida Sans Unicode&quot;, Verdana, Arial, Helvetica, sans-serif;font-size:11px;width:473px;color:#A0A0A0;line-height:14px;fill:#A0A0A0;" text-anchor="end"><tspan x="52">20</tspan></text><text x="52" y="106.10000000000002" style="font-family:&quot;Lucida Grande&quot;, &quot;Lucida Sans Unicode&quot;, Verdana, Arial, Helvetica, sans-serif;font-size:11px;width:473px;color:#A0A0A0;line-height:14px;fill:#A0A0A0;" text-anchor="end"><tspan x="52">25</tspan></text><text x="52" y="60.1" style="font-family:&quot;Lucida Grande&quot;, &quot;Lucida Sans Unicode&quot;, Verdana, Arial, Helvetica, sans-serif;font-size:11px;width:473px;color:#A0A0A0;line-height:14px;fill:#A0A0A0;" text-anchor="end"><tspan x="52">30</tspan></text></g><text x="1045" y="395" style="font-family:&quot;Lucida Grande&quot;, &quot;Lucida Sans Unicode&quot;, Verdana, Arial, Helvetica, sans-serif;font-size:10px;cursor:pointer;color:#666;fill:#666;" text-anchor="end" zIndex="8"><tspan x="1045">Highcharts.com</tspan></text><g class="highcharts-tracker" zIndex="9"></g><rect rx="3" ry="3" fill="url(#highcharts-6)" x="0.5" y="0.5" width="23" height="19" stroke-width="1" transform="translate(1021,10)" zIndex="19" stroke="#000000"></rect><rect rx="3" ry="3" fill="url(#highcharts-6)" x="0.5" y="0.5" width="23" height="19" stroke-width="1" transform="translate(995,10)" zIndex="19" stroke="#000000"></rect><path fill="#55BE3B" d="M 5.5 16.5 L 17.5 16.5 17.5 14.5 5.5 14.5 Z M 11.5 14.5 L 15.5 9.5 10.5 9.5 10.5 4.5 12.5 4.5 12.5 9.5 7.5 9.5 Z" transform="translate(1021,10)" stroke="#C0C0C0" stroke-width="1" zIndex="20"></path><path fill="#7797BE" d="M 5.5 12.5 L 17.5 12.5 17.5 9.5 5.5 9.5 Z M 7.5 9.5 L 7.5 4.5 15.5 4.5 15.5 9.5 Z M 7.5 12.5 L 5.5 16.5 17.5 16.5 15.5 12.5 Z" transform="translate(995,10)" stroke="#C0C0C0" stroke-width="1" zIndex="20"></path><rect rx="0" ry="0" fill="rgb(255,255,255)" x="1021" y="10" width="24" height="20" stroke-width="0.000001" id="exportButton" fill-opacity="0.001" title="Export to raster or vector image" zIndex="21" style="cursor:pointer;"><title>Export to raster or vector image</title></rect><rect rx="0" ry="0" fill="rgb(255,255,255)" x="995" y="10" width="24" height="20" stroke-width="0.000001" id="printButton" fill-opacity="0.001" title="Print the chart" zIndex="21" style="cursor:pointer;"><title>Print the chart</title></rect></svg></div></div>
+                </div>
+                <script type="text/javascript" src="../js/dark-green.js"></script>
+            </center>
+
+        </div>
+
+
+    </form>
+</body>
+</html>

@@ -1,0 +1,595 @@
+<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="gcapture.aspx.cs" Inherits="GAsCapture.aspx.gcapture" %>
+
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <style>
+
+        html {
+    font-family: arial;
+    -ms-text-size-adjust: 100%;
+    -webkit-text-size-adjust: 100%
+}
+
+body {
+    margin: 0;
+    overflow:hidden;
+}
+        
+/* modal */
+.modal-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 10;
+  width: 100vw;
+  height: 100vh;
+
+  display: none;
+  justify-content: center;
+  align-items: center;
+}
+
+
+.modal-container:target {
+  display: flex;
+}
+
+#pan1{
+    background-color:#00FF00;
+    width: 95vw;
+    height: 85vh;
+    overflow:auto;
+}
+
+    .modal {
+        /*width: 60rem;*/
+        width: 95vw;
+        height: 85vh;
+        padding: 2rem 1rem;
+        border-radius: .8rem;
+        color: var(--light);
+        background-color: rgba(255,255,255,1.0);
+        border: 3px solid #3498db;
+        box-shadow: var(--m-shadow, .4rem .4rem 10.2rem .2rem) var(--shadow-1);
+        position: relative;
+        overflow: hidden;
+    }
+
+.link-2 {
+  width: 1rem;
+  height: 1rem;
+  border: 1px solid #008999;
+  border-radius: 100rem;
+  background: #00E2FF;
+
+  color: inherit;
+  font-size: 2.2rem;
+
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  transition: .2s;
+}
+
+.link-2::before {
+  content: '×';
+  transform: translateY(-.1rem);
+}
+
+.link-2:hover,
+.link-2:focus {
+  background: #5CFFFA;
+  border-color: #5CFFFA;
+  transform: translateY(-.2rem);
+}
+
+#laventana{
+    width: 95vw;
+    height: 84vh;
+}
+
+    </style>
+    <title></title>
+    <script type="text/javascript" src="../js/jquery.min.js"></script>
+    <script type="text/javascript" src="../js/plugin_popup.js"></script>
+    <script type="text/javascript">
+        var x;
+        x = $(document);
+        x.ready(def_eventos);
+
+        function def_eventos() {
+            otravez();
+            $("#gv").attr("style", "border-collapse:collapse;");
+            $("[id^='gv_nek0']").attr("style", "padding: 0px 0px 0px 5px;overflow:hidden;width:40px;");
+            $("[id^='gv_nek1']").attr("style", "padding: 0px 0px 0px 5px;overflow:hidden;width:40px;");
+            $("[id^='gv_nek2']").attr("style", "padding: 0px 0px 0px 5px;overflow:hidden;width:150px;");
+            $("[id^='gv_nek3']").attr("style", "padding: 0px 0px 0px 5px;overflow:hidden;width:150px;");
+            $("[id^='gv_nek4']").attr("style", "padding: 0px 0px 0px 5px;overflow:hidden;width:100px;");
+            $("[id^='gv_nek5']").attr("style", "padding: 0px 0px 0px 5px;overflow:hidden;width:100px;");
+            $("[id^='gv_nek6']").attr("style", "padding: 0px 0px 0px 5px;overflow:hidden;width:100px;");
+            $("[id^='gv_nek7']").attr("style", "padding: 0px 0px 0px 5px;overflow:hidden;width:150px;");
+            $("[id^='gv_nek8']").attr("style", "padding: 0px 0px 0px 5px;overflow:hidden;width:100px;");
+            $("[id^='gv_nek9']").attr("style", "padding: 0px 0px 0px 5px;overflow:hidden;width:100px;");
+            $("[id^='gv_nek10']").attr("style", "padding: 0px 0px 0px 5px;overflow:hidden;width:80px;");
+            $("[id^='gv_nek11']").attr("style", "padding: 0px 0px 0px 5px;overflow:hidden;width:40px;");
+            $("[id^='gv_nek12']").attr("style", "padding: 0px 0px 0px 5px;overflow:hidden;width:150px;");
+            $("[id^='gv_nek13']").attr("style", "padding: 0px 0px 0px 5px;overflow:hidden;width:100px;");
+            $("[id^='gv_nek14']").attr("style", "padding: 0px 0px 0px 5px;overflow:hidden;width:100px;");
+            $("[id^='gv_nek15']").attr("style", "padding: 0px 0px 0px 5px;overflow:hidden;width:100px;");
+            $("[id^='gv_nek16']").attr("style", "padding: 0px 0px 0px 5px;overflow:hidden;width:100px;");
+            $("[id^='gv_nek17']").attr("style", "padding: 0px 0px 0px 5px;overflow:hidden;width:80px;");
+            $("[id^='gv_nek18']").attr("style", "padding: 0px 0px 0px 5px;overflow:hidden;width:80px;");
+            $("[id^='gv_nek19']").attr("style", "padding: 0px 0px 0px 5px;overflow:hidden;width:100px;");
+            $("[id^='gv_nek20']").attr("style", "padding: 0px 0px 0px 5px;overflow:hidden;width:150px;");
+            $("[id^='gv_nek21']").attr("style", "padding: 0px 0px 0px 5px;overflow:hidden;width:150px;");
+            otravez3();
+            $("#gv3").attr("style", "border-collapse:collapse;");
+            $("[id^='gv3_wa0']").attr("style", "padding: 0px 0px 0px 5px;overflow:hidden;height:20px;width:50px;");
+            $("[id^='gv3_wa1']").attr("style", "padding: 0px 0px 0px 5px;overflow:hidden;height:20px;width:120px;");
+            $("[id^='gv3_wa2']").attr("style", "padding: 0px 0px 0px 5px;overflow:hidden;height:20px;width:120px;");
+            $("#lacab").attr("style", "font-size:15px;border-right-style:groove;border-left-style:groove;border-bottom-style:groove;border-right-width:thin;border-left-width:thin;border-bottom-width:thin;border-top-style: groove;border-top-width: thin;background-color:#FFFFFF;color:#FFFFFF");
+            $("#lacab").attr("align", "left");
+            $("[class^='cam']").attr("style", "font-size:15px;border-right-style:groove;border-left-style:groove;border-bottom-style:groove;border-right-width:thin;border-left-width:thin;border-bottom-width:thin;border-top-style: groove;border-top-width: thin;background-color:#FFFFFF;");
+            $("[class^='cam']").hover(estilo5, estilo6);
+            ////$("[class^='cam']").click(function () { $("#t3").val($.trim($("#" + $(this).attr("id") + " td:first-child").text().toString())); });
+            $("[class^='cam']").click(function () { $("#t3").val($.trim($("#" + $(this).attr("id") + " td:nth-child(1)").text().toString())); $("#marca").val($.trim($("#" + $(this).attr("id") + " td:nth-child(2)").text().toString())); $("#agencia").val($.trim($("#" + $(this).attr("id") + " td:nth-child(3)").text().toString())); });
+
+            $("#larow").attr("style", "font-size:15px;border-right-style:groove;border-left-style:groove;border-bottom-style:groove;border-right-width:thin;border-left-width:thin;border-bottom-width:thin;border-top-style: groove;border-top-width: thin;background-color:#380865;color:#FFFFFF");
+            $("#larow2").attr("style", "font-size:15px;border-right-style:groove;border-left-style:groove;border-bottom-style:groove;border-right-width:thin;border-left-width:thin;border-bottom-width:thin;border-top-style: groove;border-top-width: thin;background-color:#380865;color:#FFFFFF");
+            $("#encab0").attr("style", "font-size:15px;background-color:#FFFFFF;color:#FFFFFF");
+            $("[class^='hor']").attr("style", "font-size:15px;border-right-style:groove;border-left-style:groove;border-bottom-style:groove;border-right-width:thin;border-left-width:thin;border-bottom-width:thin;border-top-style: groove;border-top-width: thin;background-color:#FFFFFF;");
+            $("[class^='hor']").hover(estilo1, estilo2);
+            ////$("#pan1").attr("style", "width:" + ($("#gv").width() + 25) + "px;height:" + (screen.height - 220).toString() + "px;overflow:auto;");
+            //$("#pan1").attr("width", (((screen.width) * 95) / 100));
+            //$("#pan1").attr("height", ((screen.height * 80) / 100));
+            $("[id^='pop']").hover(po1, po2);
+            $("[class^='hor']").contextMenu({ menu: 'myMenu' }, function (action, el, pos) {
+                switch (action) {
+                    case "New": $("#pan3").hide(); nuevo(); break;
+                    case "Editar": $("#pan3").hide(); $("#ids").val($.trim($(el).children(":eq(0)").text())); editar($.trim($(el).children(":eq(1)").text()), $.trim($(el).children(":eq(2)").text()), $.trim($(el).children(":eq(6)").text()), $.trim($(el).children(":eq(7)").text())); break;
+                    case "Delete": $("#ids").val($.trim($(el).children(":eq(0)").text())); $("#cmd").val("borrar"); document.forms[0].submit(); break;
+                    case "quit": break;
+                }
+            }
+            );
+
+
+
+            $("#regnuevo").click(function () {
+                $('#laventana').attr("src", "captura.aspx?ident=" + $("#ident").val() + "&comando=nuevo" + "&ids=");
+            });
+        }
+
+        function otravez() {
+            var i;
+
+            i = 0;
+            $("#gv tr").each(function () {
+                if (i > 0) {
+                    $(this).attr("id", $.trim($(this).children(":eq(0)").text()) + "_" + i);
+                    $(this).attr("class", "hor" + i);
+                    $(this).children(":first").attr("id", "ver" + i);
+                }
+                else {
+                    $(this).attr("id", "encab0");
+                }
+                i++;
+            }
+            );
+        }
+
+        function otravez3() {
+            var i;
+
+            i = 0;
+            $("#gv3 tr").each(function () {
+                if (i > 0) {
+                    $(this).attr("id", $.trim($(this).children(":eq(0)").text()) + "_" + i + "gv3");
+                    $(this).attr("class", "cam" + i);
+                    $(this).children(":first").attr("id", "imp" + i);
+                }
+                else {
+                    $(this).attr("id", "lacab");
+                }
+                i++;
+            }
+            );
+        }
+
+        function estilo1() {
+            $("#" + $(this).attr("id")).attr("style", "font-size:15px;font-weight: bold;border-right-style:groove;border-left-style:groove;border-bottom-style:groove;border-right-width:thin;border-left-width:thin;border-bottom-width:thin;border-top-style: groove;border-top-width: thin;background-color:#DBBCF8;cursor:pointer;");
+        }
+
+        function estilo2() {
+            $("#" + $(this).attr("id")).attr("style", "font-size:15px;border-right-style:groove;border-left-style:groove;border-bottom-style:groove;border-right-width:thin;border-left-width:thin;border-bottom-width:thin;border-top-style: groove;border-top-width: thin;background-color:#FFFFFF;cursor:default;");
+        }
+
+        function estilo5() {
+            $("#" + $(this).attr("id")).attr("style", "font-size:15px;font-weight: bold;border-right-style:groove;border-left-style:groove;border-bottom-style:groove;border-right-width:thin;border-left-width:thin;border-bottom-width:thin;border-top-style: groove;border-top-width: thin;background-color:#DBBCF8;cursor:pointer;");
+        }
+
+        function estilo6() {
+            $("#" + $(this).attr("id")).attr("style", "font-size:15px;border-right-style:groove;border-left-style:groove;border-bottom-style:groove;border-right-width:thin;border-left-width:thin;border-bottom-width:thin;border-top-style: groove;border-top-width: thin;background-color:#FFFFFF;cursor:default;");
+        }
+
+        function po1() {
+            var id = $(this).attr("id");
+            switch (id) {
+                case "pop1": $("#" + id).attr("src", "../img/3b.png"); break;
+                case "pop2": $("#" + id).attr("src", "../img/7b.png"); break;
+                case "pop3": $("#" + id).attr("src", "../img/4b.png"); break;
+            }
+            $("#" + id).animate({ opacity: 1.0 }, 500);
+        }
+
+        function po2() {
+            var id = $(this).attr("id");
+            switch (id) {
+                case "pop1": $("#" + id).attr("src", "../img/3a.png"); break;
+                case "pop2": $("#" + id).attr("src", "../img/7a.png"); break;
+                case "pop3": $("#" + id).attr("src", "../img/4a.png"); break;
+            }
+            $("#" + id).animate({ opacity: 0.3 }, 500);
+            $("#" + id).attr("style", "-ms-filter:'progid:DXImageTransform.Microsoft.Alpha(Opacity=30)';filter: alpha(opacity=30);-moz-opacity:0.3;-khtml-opacity: 0.3;opacity: 0.3;");
+        }
+    </script>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <asp:HiddenField ID="ident" runat="server" />
+
+        <div class="modal-container" id="m1-o"">
+           <div class="modal">
+             <iframe id="laventana" src="" frameborder="0"></iframe>
+             <a href="#m1-c" class="link-2"></a>
+           </div>   
+        </div>        
+        <asp:Panel ID="pan3" runat="server">
+            <center>                
+                <table border="1">
+                    <tr>
+                        <td>
+                            <table cellspacing="1" id="latabla" style="border-collapse: collapse;">
+                                <tr id="larow">
+                                    <th align="left" width="40">Id</th>
+                                    <th align="left" width="40">IdUser</th>
+                                    <th align="left" width="150">Gerente Gral.</th>
+                                    <th align="left" width="150">Administrativo</th>
+                                    <th align="left" width="100">Nom. Gerente Gral.</th>
+                                    <th align="left" width="100">Nom. Administrativo</th>
+                                    <th align="left" width="100">N. Tarjeta Monedero</th>
+                                    <th align="left" width="150">Cia. Servisio Gas</th>
+                                    <th align="left" width="100">Marca</th>
+                                    <th align="left" width="100">Agencia</th>
+                                    <th align="left" width="80">Fecha</th>
+                                    <th align="left" width="40">Tarjeta</th>
+                                    <th align="left" width="150">Tipo de Auto</th>
+                                    <th align="left" width="100">Foto</th>
+                                    <th align="left" width="100">Ticket</th>
+                                    <th align="left" width="100">Num. Serie</th>
+                                    <th align="left" width="100">Modelo</th>
+                                    <th align="left" width="80">Km. Ini.</th>
+                                    <th align="left" width="80">Km. Fin.</th>
+                                    <th align="left" width="100">Cantidad Carga</th>
+                                    <th align="left" width="150">Nom. Persona que Carga</th>
+                                    <th align="left" width="150">Puesto de Persona que Carga</th>
+                                </tr>
+                            </table>
+                            <asp:Panel ID="pan1" runat="server">
+                                <asp:GridView ID="gv" runat="server" GridLines="None" OnRowDataBound="data_enlace"></asp:GridView>
+                            </asp:Panel>
+                        </td>
+                        <td valign="top">
+                            <img id="reload2" style='cursor:pointer;' alt='' height='40' src='../img/reload.png' onclick='window.location.reload();' />
+                        </td>
+                    </tr>
+                </table>
+            </center>
+        </asp:Panel>
+    </form>
+</body>
+</html>
+
+
+
+
+==========================================================================================
+
+
+
+
+using intra_library;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+
+namespace GAsCapture.aspx
+{
+    public partial class gcapture : System.Web.UI.Page
+    {
+        protected void Page_Load(object sender, EventArgs e)
+        {
+            funciones obj = new funciones();
+
+            if (ident.Value == "")
+            {
+                //Response.Write(Request.QueryString["ident"]);
+                ident.Value = Request.QueryString["ident"];
+            }
+
+            try
+            {
+                if (obj.conexion("cons", "select* from Tgasconsumption with(nolock) order by marc,agen"))
+                {
+                    if (obj.dt.Rows.Count < 1)
+                    {
+                        obj = null;
+                        pan3.Visible = false;
+                        Response.Write("<br/><br/><br/><center><a href='#m1-o' id='regnuevo'><img alt='' height='40' src='../img/add.png' /></a><img id='reload1' style='cursor:pointer;margin-left:100px;' alt='' height='40' src='../img/reload.png' onClick='window.location.reload();' /></center>");
+                    }
+                    else
+                    {
+                        gv.DataSource = obj.dt;
+                        obj.dt.Dispose();
+                        gv.DataBind();
+                    }
+                }
+                else
+                {
+                    if (obj.error == "Sin Datos")
+                    {
+                        obj = null;
+                        pan3.Visible = false;
+                        Response.Write("<br/><br/><br/><center><a href='#m1-o' id='regnuevo'><img alt='' height='40' src='../img/add.png' /></a><img id='reload1' style='cursor:pointer;margin-left:100px;' alt='' height='40' src='../img/reload.png' onClick='window.location.reload();' /></center>");
+                    }
+                    else
+                    {
+                        Response.Write(obj.error);
+                        obj.dt.Dispose();
+                        obj.dt = null;
+                        obj = null;
+                    }
+                }
+            }
+            catch (Exception er)
+            {
+                Response.Write(er.ToString());
+            }
+        }
+
+
+        protected void data_enlace(object sender, GridViewRowEventArgs e)
+        {
+            try
+            {
+                if (e.Row.DataItemIndex > -1)
+                {
+                    if (e.Row.DataItemIndex == 0)
+                    {
+                        gv.HeaderRow.Cells[0].Text = "Id";
+                        gv.HeaderRow.Cells[0].HorizontalAlign = HorizontalAlign.Left;
+                        gv.HeaderRow.Cells[1].Text = "IdUser";
+                        gv.HeaderRow.Cells[1].HorizontalAlign = HorizontalAlign.Left;
+                        gv.HeaderRow.Cells[2].Text = "Gerente Gral.";
+                        gv.HeaderRow.Cells[2].HorizontalAlign = HorizontalAlign.Left;
+                        gv.HeaderRow.Cells[3].Text = "Administrativo";
+                        gv.HeaderRow.Cells[3].HorizontalAlign = HorizontalAlign.Left;
+                        gv.HeaderRow.Cells[4].Text = "Nom. Gerente Gral.";
+                        gv.HeaderRow.Cells[4].HorizontalAlign = HorizontalAlign.Left;
+                        gv.HeaderRow.Cells[5].Text = "Nom. Administrativo";
+                        gv.HeaderRow.Cells[5].HorizontalAlign = HorizontalAlign.Left;
+                        gv.HeaderRow.Cells[6].Text = "N. Tarjeta Monedero";
+                        gv.HeaderRow.Cells[6].HorizontalAlign = HorizontalAlign.Left;
+                        gv.HeaderRow.Cells[7].Text = "Cia. Servisio Gas";
+                        gv.HeaderRow.Cells[7].HorizontalAlign = HorizontalAlign.Left;
+                        gv.HeaderRow.Cells[8].Text = "Marca";
+                        gv.HeaderRow.Cells[8].HorizontalAlign = HorizontalAlign.Left;
+                        gv.HeaderRow.Cells[9].Text = "Agencia";
+                        gv.HeaderRow.Cells[9].HorizontalAlign = HorizontalAlign.Left;
+                        gv.HeaderRow.Cells[10].Text = "Fecha";
+                        gv.HeaderRow.Cells[10].HorizontalAlign = HorizontalAlign.Left;
+                        gv.HeaderRow.Cells[11].Text = "Tarjeta";
+                        gv.HeaderRow.Cells[11].HorizontalAlign = HorizontalAlign.Left;
+                        gv.HeaderRow.Cells[12].Text = "Tipo de Auto";
+                        gv.HeaderRow.Cells[12].HorizontalAlign = HorizontalAlign.Left;
+                        gv.HeaderRow.Cells[13].Text = "Foto";
+                        gv.HeaderRow.Cells[13].HorizontalAlign = HorizontalAlign.Left;
+                        gv.HeaderRow.Cells[14].Text = "Ticket";
+                        gv.HeaderRow.Cells[14].HorizontalAlign = HorizontalAlign.Left;
+                        gv.HeaderRow.Cells[15].Text = "Num. Serie";
+                        gv.HeaderRow.Cells[15].HorizontalAlign = HorizontalAlign.Left;
+                        gv.HeaderRow.Cells[16].Text = "Modelo";
+                        gv.HeaderRow.Cells[16].HorizontalAlign = HorizontalAlign.Left;
+                        gv.HeaderRow.Cells[17].Text = "Km. Ini.";
+                        gv.HeaderRow.Cells[17].HorizontalAlign = HorizontalAlign.Left;
+                        gv.HeaderRow.Cells[18].Text = "Km. Fin.";
+                        gv.HeaderRow.Cells[18].HorizontalAlign = HorizontalAlign.Left;
+                        gv.HeaderRow.Cells[19].Text = "Cantidad Carga";
+                        gv.HeaderRow.Cells[19].HorizontalAlign = HorizontalAlign.Left;
+                        gv.HeaderRow.Cells[20].Text = "Nom. Persona que Carga";
+                        gv.HeaderRow.Cells[20].HorizontalAlign = HorizontalAlign.Left;
+                        gv.HeaderRow.Cells[21].Text = "Puesto de Persona que Carga";
+                        gv.HeaderRow.Cells[21].HorizontalAlign = HorizontalAlign.Left;
+                    }
+
+                    Panel div = new Panel();
+                    String ids = e.Row.Cells[0].Text.ToString();
+                    div.ID = "nek0_" + ids;
+                    div.Controls.Add(new LiteralControl(ids));
+                    e.Row.Cells[0].Text = "";
+                    e.Row.Cells[0].Controls.Add(div);
+                    div = null;
+
+                    div = new Panel();
+                    div.ID = "nek1_" + ids;
+                    div.Controls.Add(new LiteralControl(e.Row.Cells[1].Text.Trim()));
+                    e.Row.Cells[1].Text = "";
+                    e.Row.Cells[1].Controls.Add(div);
+                    div = null;
+
+                    div = new Panel();
+                    div.ID = "nek2_" + ids;
+                    div.Controls.Add(new LiteralControl(e.Row.Cells[2].Text.Trim()));
+                    e.Row.Cells[2].Text = "";
+                    e.Row.Cells[2].Controls.Add(div);
+                    div = null;
+
+                    div = new Panel();
+                    div.ID = "nek3_" + ids;
+                    div.Controls.Add(new LiteralControl(e.Row.Cells[3].Text.Trim()));
+                    e.Row.Cells[3].Text = "";
+                    e.Row.Cells[3].Controls.Add(div);
+                    div = null;
+
+                    div = new Panel();
+                    div.ID = "nek4_" + ids;
+                    div.Controls.Add(new LiteralControl(e.Row.Cells[4].Text.Trim()));
+                    e.Row.Cells[4].Text = "";
+                    e.Row.Cells[4].Controls.Add(div);
+                    div = null;
+
+                    div = new Panel();
+                    div.ID = "nek5_" + ids;
+                    div.Controls.Add(new LiteralControl(e.Row.Cells[5].Text.Trim()));
+                    e.Row.Cells[5].Text = "";
+                    e.Row.Cells[5].Controls.Add(div);
+                    div = null;
+
+                    div = new Panel();
+                    div.ID = "nek6_" + ids;
+                    div.Controls.Add(new LiteralControl(e.Row.Cells[6].Text.Trim()));
+                    e.Row.Cells[6].Text = "";
+                    e.Row.Cells[6].Controls.Add(div);
+                    div = null;
+
+                    div = new Panel();
+                    div.ID = "nek7_" + ids;
+                    div.Controls.Add(new LiteralControl(e.Row.Cells[7].Text.Trim()));
+                    e.Row.Cells[7].Text = "";
+                    e.Row.Cells[7].Controls.Add(div);
+                    div = null;
+
+                    div = new Panel();
+                    div.ID = "nek8_" + ids;
+                    div.Controls.Add(new LiteralControl(e.Row.Cells[8].Text.Trim()));
+                    e.Row.Cells[8].Text = "";
+                    e.Row.Cells[8].Controls.Add(div);
+                    div = null;
+
+                    div = new Panel();
+                    div.ID = "nek9_" + ids;
+                    div.Controls.Add(new LiteralControl(e.Row.Cells[9].Text.Trim()));
+                    e.Row.Cells[9].Text = "";
+                    e.Row.Cells[9].Controls.Add(div);
+                    div = null;
+
+                    div = new Panel();
+                    div.ID = "nek10_" + ids;
+                    div.Controls.Add(new LiteralControl(e.Row.Cells[10].Text.Trim()));
+                    e.Row.Cells[10].Text = "";
+                    e.Row.Cells[10].Controls.Add(div);
+                    div = null;
+
+                    div = new Panel();
+                    div.ID = "nek11_" + ids;
+                    div.Controls.Add(new LiteralControl(e.Row.Cells[11].Text.Trim()));
+                    e.Row.Cells[11].Text = "";
+                    e.Row.Cells[11].Controls.Add(div);
+                    div = null;
+
+                    div = new Panel();
+                    div.ID = "nek12_" + ids;
+                    div.Controls.Add(new LiteralControl(e.Row.Cells[12].Text.Trim()));
+                    e.Row.Cells[12].Text = "";
+                    e.Row.Cells[12].Controls.Add(div);
+                    div = null;
+
+                    div = new Panel();
+                    div.ID = "nek13_" + ids;
+                    div.Controls.Add(new LiteralControl(e.Row.Cells[13].Text.Trim()));
+                    e.Row.Cells[13].Text = "";
+                    e.Row.Cells[13].Controls.Add(div);
+                    div = null;
+
+                    div = new Panel();
+                    div.ID = "nek14_" + ids;
+                    div.Controls.Add(new LiteralControl(e.Row.Cells[14].Text.Trim()));
+                    e.Row.Cells[14].Text = "";
+                    e.Row.Cells[14].Controls.Add(div);
+                    div = null;
+
+                    div = new Panel();
+                    div.ID = "nek15_" + ids;
+                    div.Controls.Add(new LiteralControl(e.Row.Cells[15].Text.Trim()));
+                    e.Row.Cells[15].Text = "";
+                    e.Row.Cells[15].Controls.Add(div);
+                    div = null;
+
+                    div = new Panel();
+                    div.ID = "nek16_" + ids;
+                    div.Controls.Add(new LiteralControl(e.Row.Cells[16].Text.Trim()));
+                    e.Row.Cells[16].Text = "";
+                    e.Row.Cells[16].Controls.Add(div);
+                    div = null;
+
+                    div = new Panel();
+                    div.ID = "nek17_" + ids;
+                    div.Controls.Add(new LiteralControl(e.Row.Cells[17].Text.Trim()));
+                    e.Row.Cells[17].Text = "";
+                    e.Row.Cells[17].Controls.Add(div);
+                    div = null;
+
+                    div = new Panel();
+                    div.ID = "nek18_" + ids;
+                    div.Controls.Add(new LiteralControl(e.Row.Cells[18].Text.Trim()));
+                    e.Row.Cells[18].Text = "";
+                    e.Row.Cells[18].Controls.Add(div);
+                    div = null;
+
+                    div = new Panel();
+                    div.ID = "nek19_" + ids;
+                    div.Controls.Add(new LiteralControl(e.Row.Cells[19].Text.Trim()));
+                    e.Row.Cells[19].Text = "";
+                    e.Row.Cells[19].Controls.Add(div);
+                    div = null;
+
+                    div = new Panel();
+                    div.ID = "nek20_" + ids;
+                    div.Controls.Add(new LiteralControl(e.Row.Cells[20].Text.Trim()));
+                    e.Row.Cells[20].Text = "";
+                    e.Row.Cells[20].Controls.Add(div);
+                    div = null;
+
+                    div = new Panel();
+                    div.ID = "nek21_" + ids;
+                    div.Controls.Add(new LiteralControl(e.Row.Cells[21].Text.Trim()));
+                    e.Row.Cells[21].Text = "";
+                    e.Row.Cells[21].Controls.Add(div);
+                    div = null;
+
+                }
+            }
+            catch (Exception er)
+            {
+                Response.Write(er.ToString());
+            }
+        }
+
+
+
+
+
+
+
+    }
+}

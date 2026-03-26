@@ -1,0 +1,825 @@
+<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="captura.aspx.cs" Inherits="GAsCapture.aspx.captura" %>
+
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <link rel="stylesheet" href="../css/jquery-ui30.css" />
+    <link rel="stylesheet" href="../css/jquery300-ui.css?t=789" media="screen" />
+    <style>
+        html {
+    font-family: arial;
+    -ms-text-size-adjust: 100%;
+    -webkit-text-size-adjust: 100%
+}
+
+body {
+    margin: 0;
+}
+
+
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: rgba(52,152,219,0.7);
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+        background-color: rgba(66,35,168,1.0);
+    }
+
+
+
+#tablon{
+    width: 80vw;
+    /*height: 100vh;*/
+}
+
+    .input-data {
+        height: 40px;
+        margin: 23px 23px;
+        position: relative;
+        margin-bottom:15px;
+    }
+
+    .input-data input {
+        outline: none;
+        box-sizing: border-box;
+        display: block;
+        width: 100%;
+        height: 100%;
+        border: none;
+        font-size: 18px;
+        border-bottom: 2px solid rgba(0,0,0, 0.12);
+    }
+
+        .input-data input:focus ~ label, .textarea textarea:focus ~ label,
+        .input-data input:valid ~ label, .textarea textarea:valid ~ label {
+            transform: translateY(-20px);
+            font-size: 22px;
+            color: #3498db;
+            margin-bottom: 5px;
+        }
+
+        
+        .input-data label {
+            position: absolute;
+            pointer-events: none;
+            bottom: 10px;
+            font-size: 18px;
+            transition: all 0.3s ease;
+        }
+
+        .input-data .underline {
+            position: absolute;
+            bottom: 0;
+            height: 2px;
+            width: 100%;
+        }
+
+            .input-data .underline:before {
+                position: absolute;
+                content: "";
+                height: 2px;
+                width: 100%;
+                background: #3498db;
+                transform: scaleX(0);
+                transform-origin: center;
+                transition: transform 0.3s ease;
+            }
+
+        .input-data input:focus ~ .underline:before,
+        .input-data input:valid ~ .underline:before{
+            transform: scale(1);
+        }
+
+        
+
+    .fechapicker {
+        margin-left:0px;
+        margin-bottom:10px;
+        /*background-color: rgba(52,152,219,0.8);*/
+         background: #3498db;
+        border-radius: 12px;
+        border: 0;
+        box-sizing: border-box;
+        color: #fff;
+        font-size: 18px;        
+        outline: 0;
+        padding: 4px 20px 0;
+        width: 150px;
+        height: 30px;
+    }
+
+    .fechapicker::placeholder {
+        color: #fff;
+        opacity: 0.7; /* Firefox */
+    }
+
+            
+    select {
+  margin-left:5px;
+  margin-bottom:10px;
+  background-color: #3498db;
+  color: white;
+  padding: 5px;
+  width: 250px;
+  border: none;
+  font-size: 14px;
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+  -webkit-appearance: button;
+  appearance: button;
+  outline: none;
+}
+
+    
+    
+#foto {
+    display: none;
+}
+
+#ticket {
+    display: none;
+}
+
+
+.cosme {
+    width: 100%;
+    background-color: rgba(52,152,219,0.3);
+    /*border: 1px solid #fff;*/
+    border: 1px solid rgba(0,96,122,0.3);
+    /*display: inline-block;*/
+    display: inline-flex;
+    padding: 6px 12px;
+    border-radius: 15px;
+    align-items: center;
+    cursor: pointer;
+    margin-bottom:15px;
+}
+
+    .cosme:hover {
+        box-shadow: 0 3px 15px 3px rgba(0,25,140,0.8);        
+    }
+
+    /*#linea {
+        height: 5px;
+        background-color: #3498db;
+    }*/
+        
+    </style>
+
+    <title></title>
+
+    <script type="text/javascript" src="../js/jquery-3.6.0.js"></script>
+    <script type="text/javascript" src="../js/jquery-ui20.js"></script>
+    <script type="text/javascript">
+    var x,bfoto,bticket;
+    x = $(document);
+    x.ready(def_eventos);
+
+     <% guion(); %>
+
+        /*var lostipodeautos = [
+            ['Tarjeta 1', 'Previas'],
+            ['Tarjeta 1', 'Entrega Auto Seminuevo'],
+            ['Tarjeta 1', 'Entrega Auto Nuevo'],
+            ['Tarjeta 1', 'Traslado'],
+            ['Tarjeta 2', 'Demos'],
+            ['Tarjeta 2', 'Movilidad(Clintes de Taller de Servicio)'],
+            ['Tarjeta 3', 'Utilitarios'],
+            ['Tarjeta 3', 'Refacción'],
+            ['Tarjeta 3', 'Servicio'],
+            ['Tarjeta 3', 'Prestación']
+        ];*/
+
+
+        function def_eventos() {
+
+            bfoto = false;
+            bticket = false;
+
+            $(".fechapicker").datepicker({
+                changeMonth: true,
+                changeYear: true,
+                dateFormat: 'dd/mm/yy'
+            });
+            
+            $("#tarjeta").change(function () {
+                llenar_combos();
+            });
+
+            $("#tipodeuso").change(function () {
+                llenar_combos2();
+            });
+
+            $("#tipodeauto").change(function () {
+                llenar_combos3();
+            });
+
+            ////$('#latarjeta').val($("#tarjeta").val());
+            /////$("#eltipodeauto").val($('#tipodeauto').val());
+
+            if (($("#cmd").val() == "") && ($("#comando").val() != "editar")) {
+                llenar_combos();
+                act_boton2();
+            }
+
+            if ($("#comando").val() == "editar") {
+                $("#labfoto").hide();
+                $("#labticket").hide();
+                $('#tarjeta').val($('#latarjeta').val());
+                llenar_combos();
+                $('#tipodeuso').val($('#eltipodeuso').val());
+                llenar_combos2();
+                $('#tipodeauto').val($('#eltipodeauto').val());
+                llenar_combos3();
+            }
+
+        }
+
+        function llenar_combos() {
+            var tarjeta,tipouso, tipoauto, monto;
+            var primero = true;
+            var segundo = true;
+            tarjeta = $("#tarjeta").val();
+            $('#tipodeuso').empty();
+            for (i = 0; i < tablaconsumomax.length; i++) {
+                if (tarjeta == tablaconsumomax[i][0]) {
+
+                    if (primero) {
+                        primero = false;
+                        tipouso = tablaconsumomax[i][1];
+                        tipoauto = tablaconsumomax[i][2];
+                        monto = tablaconsumomax[i][3];
+                        $('#tipodeuso').empty();
+                        $('#tipodeuso').append($('<option>', {
+                            value: tipouso,
+                            text: tipouso
+                        }));
+                        $('#tipodeauto').empty();
+                        $('#tipodeauto').append($('<option>', {
+                            value: tipoauto,
+                            text: tipoauto
+                        }));
+                    }
+                    else {
+                        if (tipouso != tablaconsumomax[i][1]) {
+                            segundo = false;
+                            tipouso = tablaconsumomax[i][1];
+                            $('#tipodeuso').append($('<option>', {
+                                value: tablaconsumomax[i][1],
+                                text: tablaconsumomax[i][1]
+                            }));
+                        }
+                        else {
+                            //alert(tablaconsumomax[i][0] + " - " + tablaconsumomax[i][1] + " - " + tablaconsumomax[i][2] + " - " + tablaconsumomax[i][3]);
+                            if (segundo) {
+                                $('#tipodeauto').append($('<option>', {
+                                    value: tablaconsumomax[i][2],
+                                    text: tablaconsumomax[i][2]
+                                }));
+                            }
+                        }
+                    }
+                } //end tarjeta
+            }
+
+            $('#labmonto').text(monto);
+        }
+
+        function llenar_combos2() {
+            var tarjeta, tipouso;
+            var primero = true;
+            tarjeta = $("#tarjeta").val();
+            tipouso = $("#tipodeuso").val();
+            $('#tipodeauto').empty();
+
+            for (i = 0; i < tablaconsumomax.length; i++) {
+                if ((tarjeta == tablaconsumomax[i][0]) && (tipouso == tablaconsumomax[i][1])) {
+
+                    if (primero) {
+                        primero = false;
+                        $('#labmonto').text(tablaconsumomax[i][3]);
+                    }
+
+                    $('#tipodeauto').append($('<option>', {
+                        value: tablaconsumomax[i][2],
+                        text: tablaconsumomax[i][2]
+                    }));
+
+                } //end tarjeta
+            }
+        }
+
+        function llenar_combos3() {
+            var tarjeta, tipouso,tipoauto;
+            var primero = true;
+            tarjeta = $("#tarjeta").val();
+            tipouso = $("#tipodeuso").val();
+            tipoauto = $("#tipodeauto").val();
+
+            for (i = 0; i < tablaconsumomax.length; i++) {
+
+                if ((tarjeta == tablaconsumomax[i][0]) && (tipouso == tablaconsumomax[i][1]) && (tipoauto == tablaconsumomax[i][2])) {
+                    $('#labmonto').text(tablaconsumomax[i][3]);
+                }
+
+            }
+        }
+
+        function cambiar1() {
+            bfoto = false;
+            var file = $('#foto')[0].files[0];
+
+
+            if (file) {
+                //alert(file.name);
+                //NO JALÓ $('.cosme').append("<img src='../img/flechaarriba.png' width='35' height='40' />&nbsp;");
+                $('#labfoto').text(file.name);
+                bfoto = true;
+            }
+        }
+
+
+        function cambiar2() {
+            bticket = false;
+            var file = $('#ticket')[0].files[0];
+
+
+            if (file) {
+                //alert(file.name);
+                //NO JALÓ $('.cosme').append("<img src='../img/flechaarriba.png' width='35' height='40' />&nbsp;");
+                $('#labticket').text(file.name);
+                bticket = true;
+            }
+        }
+
+        function act_boton2() {
+            $("#fecha1").val("");
+            $("#lafecha").val("");
+            $("#latarjeta").val("");
+            $("#eltipodeauto").val("");
+            $('#labticket').html("<img src='../img/flechaarriba_blue.png' width='30' height='35' /> &nbsp; Ticket");
+            $('#labfoto').html("<img src='../img/flechaarriba_blue.png' width='30' height='35' /> &nbsp; Foto");
+            $("#foto").val("");
+            $("#ticket").val("");
+            $("#c2").val("");
+            $("#c3").val("");
+            $("#c4").val("");
+            $("#c5").val("");
+            $("#c6").val("");
+            $("#c7").val("");
+        }
+
+        function act_boton() {
+            $("#latarjeta").val($("#tarjeta").val());
+            $("#eltipodeuso").val($("#tipodeuso").val());
+            $("#eltipodeauto").val($("#tipodeauto").val());
+            $("#elmonto").val($("#labmonto").text());
+
+            if ($("#fecha1").val() == "") { alert("Fecha es Requerida"); return true; }
+            $("#lafecha").val($("#fecha1").val());
+
+            $("#elvin").val($("#vins").val());
+            ////alert($("#elvin").val());
+
+            if ($("#elmonto").val() == "") { alert("el Monto es Requerido"); return true; }
+            
+            if ($("#comando").val() == "nuevo") {
+                if (!bfoto) { alert("Foto es Requerida"); return true; }
+                if (!bticket) { alert("Ticket es Requerida"); return true; }
+            }
+
+            if (($.trim($("#c2").val()) == "") || ($.trim($("#c3").val()) == "") || ($.trim($("#c4").val()) == "") || ($.trim($("#c5").val()) == "") || ($.trim($("#c6").val()) == "") || ($.trim($("#c7").val()) == "")) { alert("Todos Los campos son requeridos."); return true; }
+
+            if (chk_int($.trim($("#c3").val()))) { alert("Kilometrage Inicial:  sólo numero entero."); return true; }
+            if (chk_int($.trim($("#c4").val()))) { alert("Kilometrage Final:  sólo numero entero."); return true; }
+
+            $("#cmd").val("Enviar");
+            /////alert($("#lafecha").val() + " - " + $("#latarjeta").val() + " - " + $("#eltipodeauto").val() + " - " + $("#foto").val() + " - " + $("#ticket").val() + " - " + $("#c1").val() + " - " + $("#c2").val() + " - " + $("#c3").val() + " - " + $("#c4").val() + " - " + $("#c5").val() + " - " + $("#c6").val() + " - " + $("#c7").val());
+
+            document.forms[0].submit();
+        }
+
+
+        function chk_int(valor) {
+            var n, num;
+            for (n = 0; n < valor.length; n++) {
+                num = valor.charCodeAt(n);
+                if (!((num > 47) && (num < 58))) return true;
+            }
+
+            return false;
+        }
+
+
+
+    </script>
+    
+
+</head>
+<body>
+    <form id="form1" runat="server">
+        <asp:HiddenField ID="ident" runat="server" />
+        <asp:HiddenField ID="comando" runat="server" />
+        <asp:HiddenField ID="cmd" runat="server" />
+        <asp:HiddenField ID="ids" runat="server" />
+        <asp:HiddenField ID="lafecha" runat="server" />
+        <asp:HiddenField ID="elvin" runat="server" />
+        <asp:HiddenField ID="latarjeta" runat="server" />
+        <asp:HiddenField ID="eltipodeuso" runat="server" />
+        <asp:HiddenField ID="eltipodeauto" runat="server" />
+        <asp:HiddenField ID="elmonto" runat="server" />
+        <br />
+        <center>
+            <asp:Panel ID="pan1" runat="server">
+            <table id="tablon" border="0">
+                <tr>
+                    <td><div style="display: inline-block; margin-left: 17px; margin-bottom: 5px; font-size: 18px;">Fecha:</div>
+                        <asp:TextBox ID="fecha1" CssClass="fechapicker" runat="server" placeholder="Fecha Inicio" autocomplete="off"></asp:TextBox>
+                    </td>
+                </tr>
+                <tr>
+                    <td>                        
+                        <label id="labfoto" for="foto" class="cosme">
+                        <img src="../img/flechaarriba_blue.png" width="30" height="35" />&nbsp; Foto
+                        </label>
+                        <asp:FileUpload ID="foto" onchange="cambiar1()" runat="server" />
+                        <label id="labticket" for="ticket" class="cosme">
+                        <img src="../img/flechaarriba_blue.png" width="30" height="35" />&nbsp; Ticket
+                        </label>
+                        <br />
+                        <br />
+                        <asp:FileUpload ID="ticket" onchange="cambiar2()" runat="server" />
+                        <div style="display: inline-block; margin-left: 17px; margin-bottom: 5px; font-size: 18px;">VIN:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</div>
+                        <asp:DropDownList ID="vins" runat="server" AutoPostBack="false"></asp:DropDownList>
+                        <div style="display: inline-block; margin-left: 17px; margin-bottom: 5px; font-size: 18px;">Tarjeta:</div>
+                        <asp:DropDownList ID="tarjeta" runat="server" AutoPostBack="false"></asp:DropDownList>
+                        <div style="display: inline-block; margin-left: 17px; margin-bottom: 5px; font-size: 18px;">Tipo de Uso:</div>
+                        <select id="tipodeuso"></select>
+                        <div style="display: inline-block; margin-left: 17px; margin-bottom: 5px; font-size: 18px;">Tipo de Auto:</div>
+                        <select id="tipodeauto"></select>
+                        <div style="display: inline-block; margin-left: 17px; margin-bottom: 5px; font-size: 18px;">Monto:</div>
+                        <label id="labmonto"></label>
+                        <br /><br />
+                        
+                        
+                        <div class="input-data">
+                            <asp:TextBox ID="c2" runat="server" MaxLength="50" autocomplete="off" required></asp:TextBox>
+                            <div class="underline"></div>
+                            <label for="c2">Modelo:</label>
+                        </div>
+                        <div class="input-data">
+                            <asp:TextBox ID="c3" runat="server" MaxLength="10" autocomplete="off" required></asp:TextBox>
+                            <div class="underline"></div>
+                            <label for="c3">Kilometraje Inicial:</label>
+                        </div>
+                        <div class="input-data">
+                            <asp:TextBox ID="c4" runat="server" MaxLength="10" autocomplete="off" required></asp:TextBox>
+                            <div class="underline"></div>
+                            <label for="c4">Kilometraje Final:</label>
+                        </div>
+                        <div class="input-data">
+                            <asp:TextBox ID="c5" runat="server" MaxLength="20" autocomplete="off" required></asp:TextBox>
+                            <div class="underline"></div>
+                            <label for="c5">Cantidad que se Carga:</label>
+                        </div>
+                        <div class="input-data">
+                            <asp:TextBox ID="c6" runat="server" MaxLength="100" autocomplete="off" required></asp:TextBox>
+                            <div class="underline"></div>
+                            <label for="c6">Nombre de la Persona Que Carga:</label>
+                        </div>
+                        <div class="input-data">
+                            <asp:TextBox ID="c7" runat="server" MaxLength="50" autocomplete="off" required></asp:TextBox>
+                            <div class="underline"></div>
+                            <label for="c7">Puesto Persona Que Carga:</label>
+                        </div>
+                        <center>
+                            <img id="bclear" width="50" src="../img/clear.png" alt="" style="cursor: pointer;" onclick="act_boton2();" />
+                            <img id="benviar" width="100" src="../img/enviar.png" alt="" style="cursor: pointer; margin-left: 100px;" onclick="act_boton();" />
+                        </center>
+
+                    </td>
+                </tr>
+            </table>
+            </asp:Panel>
+        </center>
+    </form>
+</body>
+</html>
+
+
+
+
+=======================================================================================
+
+
+
+
+using intra_library;
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Web;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+
+namespace GAsCapture.aspx
+{
+    public partial class captura : System.Web.UI.Page
+    {
+        protected void Page_Load(object sender, EventArgs e)
+        {
+            funciones obj = new funciones();
+
+            if (Page.IsPostBack)
+            {
+                try
+                {
+                    string sql = "", nomarc1 = "", nomarc2 = "";
+
+                    if ((comando.Value == "nuevo")&&(cmd.Value=="Enviar"))
+                    {
+                        //FOTO UPLOAD
+                        if (!foto.HasFile)
+                        {
+                            Response.Write("No Hay Archivo en Foto");
+                            return;
+                        }
+                        else
+                        {
+                            if (foto.FileContent.Length < 1L)
+                            {
+                                Response.Write("Tamaño De Archivo Vacio (foto)");
+                                return;
+                            }
+
+                            if ((foto.FileName.IndexOf('(') != -1) || (foto.FileName.IndexOf(')') != -1))
+                            {
+                                Response.Write("No Se Permite Parentesis en Los Nombres De Archivos (foto)");
+                                return;
+                            }
+
+                            if (!Directory.Exists(base.Server.MapPath("~/archivos/")))
+                            {
+                                Directory.CreateDirectory(Server.MapPath("~/archivos/"));
+                            }
+
+
+                            if (foto.FileName.Length > 50) nomarc1 = foto.FileName.ToLower().Substring(0, 46).Trim() + Path.GetExtension(foto.FileName.ToLower());
+                            else nomarc1 = foto.FileName.ToLower();
+
+                            if (existe_archivo(nomarc1))
+                            {
+                                Response.Write("Nombre De Archivo Repetido (foto): " + nomarc1);
+                                return;
+                            }
+
+                            foto.SaveAs(base.Server.MapPath(@".\..\archivos" + @"\" + nomarc1));
+                        }
+
+                        //TICKET UPLOAD
+                        if (!ticket.HasFile)
+                        {
+                            Response.Write("No Hay Archivo (ticket)");
+                            borrar_archivos(nomarc1, nomarc2);
+                            return;
+                        }
+                        else
+                        {
+                            if (ticket.FileContent.Length < 1L)
+                            {
+                                Response.Write("Tamaño De Archivo Vacio (ticket)");
+                                borrar_archivos(nomarc1, nomarc2);
+                                return;
+                            }
+
+                            if ((ticket.FileName.IndexOf('(') != -1) || (ticket.FileName.IndexOf(')') != -1))
+                            {
+                                Response.Write("No Se Permite Parentesis en Los Nombres De Archivos (ticket)");
+                                borrar_archivos(nomarc1, nomarc2);
+                                return;
+                            }
+
+                            if (!Directory.Exists(base.Server.MapPath("~/archivos/")))
+                            {
+                                Directory.CreateDirectory(Server.MapPath("~/archivos/"));
+                            }
+
+                            if (ticket.FileName.Length > 50) nomarc2 = ticket.FileName.ToLower().Substring(0, 46).Trim() + Path.GetExtension(ticket.FileName.ToLower());
+                            else nomarc2 = ticket.FileName.ToLower();
+
+                            if (existe_archivo(nomarc2))
+                            {
+                                Response.Write("Nombre De Archivo Repetido (ticket): " + nomarc2);
+                                borrar_archivos(nomarc1, nomarc2);
+                                return;
+                            }
+
+                            ticket.SaveAs(base.Server.MapPath(@".\..\archivos" + @"\" + nomarc2));
+                        }
+
+                        //AGREGAR CATALOGO
+                        if (obj.conexion("cons", "select * from Tagenciadata with(nolock) where iduser=" + ident.Value))
+                        {
+                            if (obj.dt.Rows.Count < 1)
+                            {
+                                Response.Write("<center>Sin Datos de Catalogo</center>");
+                                obj.dt.Dispose();
+                                borrar_archivos(nomarc1,nomarc2);
+                                return;
+                            }
+
+                            sql = "insert into Tgasconsumption values(" + obj.dt.Rows[0][1] + ",'" + obj.dt.Rows[0][2] + "','" + obj.dt.Rows[0][3] + "','" + obj.dt.Rows[0][4] + "','" + obj.dt.Rows[0][5] + "','" + obj.dt.Rows[0][6] + "','" + obj.dt.Rows[0][7] + "','" + obj.dt.Rows[0][8] + "','" + obj.dt.Rows[0][9] + "','" + lafecha.Value + "','" + latarjeta.Value + "','" + eltipodeuso.Value + "','" + eltipodeauto.Value + "'," + elmonto.Value + ",'" + nomarc1 + "','" + nomarc2 + "','" + elvin.Value + "','" + c2.Text.Trim() + "','" + c3.Text.Trim() + "','" + c4.Text.Trim() + "','" + c5.Text.Trim() + "','" + c6.Text.Trim() + "','" + c7.Text.Trim() + "')";
+                            obj.dt.Dispose();
+                        }
+                        else
+                        {
+                            Response.Write(obj.error);
+                            borrar_archivos(nomarc1, nomarc2);
+                            return;
+                        }
+                    }
+                    else if ((comando.Value == "editar") && (cmd.Value == "Enviar"))
+                    {
+                        sql = "update Tgasconsumption set fecha='" + lafecha.Value + "',tarjeta='" + latarjeta.Value + "',tipodeuso='" + eltipodeuso.Value + "',tipodeauto='" + eltipodeauto.Value + "',monto=" + elmonto.Value + ",numdeserie='" + elvin.Value + "',modelo='" + c2.Text.Trim() + "',kmini='" + c3.Text.Trim() + "',kmfin='" + c4.Text.Trim() + "',cantidaddecarga='" + c5.Text.Trim() + "',nompersoncarga='" + c6.Text.Trim() + "',puestopersoncarga='" + c7.Text.Trim() + "' where id=" + ids.Value;
+                    }                    
+
+                    //APLICAR CAMBIO
+                    if (sql != "")
+                    {
+                        if (obj.conexion("mod", sql))
+                        {
+                            if (comando.Value == "nuevo") Response.Write("<center>Registro Guardado...<br/><br/></center>");
+                            else if (comando.Value == "editar") Response.Write("<center>Registro Editado...<br/><br/></center>");
+                            pan1.Visible = false;
+                        }
+                        else
+                        {
+                            if (comando.Value == "nuevo") 
+                            {
+                                Response.Write("Error insertar Tagenciadata: " + obj.error);
+                                borrar_archivos(nomarc1, nomarc2);
+                            }
+                            else if (comando.Value == "editar")
+                            {
+                                Response.Write("Error editar Tagenciadata: " + obj.error);
+                            }
+                            
+                        }
+                    }
+                }
+                catch (Exception er)
+                {
+                    Response.Write(er.ToString());
+                }
+            }            
+            else
+            {
+                //Response.Write(Request.QueryString["ident"] + "<br/>" + Request.QueryString["comando"] + "<br/>" + Request.QueryString["ids"]);
+                ident.Value = Request.QueryString["ident"];
+                comando.Value = Request.QueryString["comando"];
+                ids.Value = Request.QueryString["ids"];
+
+                if (comando.Value == "editar")
+                {
+                    if (obj.conexion("cons", "select * from Tgasconsumption where id=" + ids.Value))
+                    {
+                        if (obj.dt.Rows.Count < 1) Response.Write("Sin Registro con ese id");
+                        else
+                        {
+                            fecha1.Text = obj.dt.Rows[0][10].ToString();
+                            lafecha.Value = obj.dt.Rows[0][10].ToString();
+                            ///tarjeta.Text = obj.dt.Rows[0][11].ToString();
+                            latarjeta.Value = obj.dt.Rows[0][11].ToString();
+                            eltipodeuso.Value = obj.dt.Rows[0][12].ToString();
+                            eltipodeauto.Value = obj.dt.Rows[0][13].ToString();
+                            elmonto.Value = obj.dt.Rows[0][14].ToString();
+                            vins.Text = obj.dt.Rows[0][17].ToString();
+                            c2.Text = obj.dt.Rows[0][18].ToString();
+                            c3.Text = obj.dt.Rows[0][19].ToString();
+                            c4.Text = obj.dt.Rows[0][20].ToString();
+                            c5.Text = obj.dt.Rows[0][21].ToString();
+                            c6.Text = obj.dt.Rows[0][22].ToString();
+                            c7.Text = obj.dt.Rows[0][23].ToString();
+                            obj.dt.Dispose();
+                        }
+                    }
+                    else
+                    {
+                        Response.Write("Error Tgasconsumption: " + obj.error);
+                    }
+                }
+
+            }
+
+        }
+
+        private void borrar_archivos(string nomarc1,string nomarc2)
+        {
+            if(existe_archivo(nomarc1)) File.Delete(base.Server.MapPath("~/archivos/" + nomarc1));
+            if (existe_archivo(nomarc2)) File.Delete(base.Server.MapPath("~/archivos/" + nomarc2));
+        }
+
+        private bool existe_archivo(String cad)
+        {
+            return File.Exists(base.Server.MapPath("~/archivos/" + cad));
+        }
+
+
+        protected void guion()
+        {
+            funciones obj = new funciones();
+            try
+            {
+                ///////////// LLENA COMBO
+                if (obj.conexion("cons", "select * from Tvins with (nolock) order by tarjeta,tipodeuso,tipodeauto"))
+                {
+                    if (obj.dt.Rows.Count < 1)
+                    {
+                        Response.Write("<center>Tabla Tvins Sin Datos</center>");
+                        obj.dt.Dispose();
+                    }
+                    else
+                    {
+                        int i;
+                        string cad, tarj;
+                        cad = "var tablaconsumomax = [\n";
+                        tarjeta.Items.Clear();
+                        tarj = obj.dt.Rows[0][1].ToString();
+                        tarjeta.Items.Add(tarj);
+
+                        for (i = 0; i < obj.dt.Rows.Count; i++)
+                        {
+                            cad += "['" + obj.dt.Rows[i][1] + "', '" + obj.dt.Rows[i][2] + "', '" + obj.dt.Rows[i][3] + "', '" + obj.dt.Rows[i][4] + "'],\n";
+                            if (tarj != obj.dt.Rows[i][1].ToString())
+                            {
+                                tarjeta.Items.Add(obj.dt.Rows[i][1].ToString());
+                                tarj = obj.dt.Rows[i][1].ToString();
+                            }
+                        }
+
+                        cad = cad.Substring(0, (cad.Length - 2));
+                        cad += "\n];\n\n";
+                        obj.dt.Dispose();
+                        Response.Write(cad);
+                    }
+                }
+                else
+                {
+                    Response.Write("<center>" + obj.error + "</center>");
+                }
+                ///////////////////////////////////////
+
+                ///////////// LLENA COMBO VIN
+                if (obj.conexion("cons", "select distinct vin from Tvins with (nolock) order by vin"))
+                {
+                    if (obj.dt.Rows.Count < 1)
+                    {
+                        Response.Write("<center>Tabla de VINS Sin Datos</center>");
+                        obj.dt.Dispose();
+                        obj.dt = null;
+                        obj = null;
+                    }
+                    else
+                    {
+                        vins.DataSource = obj.dt;
+                        obj.dt.Dispose();
+                        obj.dt = null;
+                        vins.DataValueField = "vin";
+                        vins.DataTextField = "vin";
+                        vins.DataBind();
+                    }
+                }
+                else
+                {
+                    Response.Write("<center>" + obj.error + "</center>");
+                    obj.error = null;
+                    obj = null;
+                }
+                ///////////////////////////////////////
+            }
+            catch (Exception er)
+            {
+                Response.Write(er.ToString());
+                obj = null;
+            }
+        }
+
+
+
+
+
+
+
+
+    }
+}
+
+
+
+
